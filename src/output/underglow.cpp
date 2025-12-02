@@ -1,10 +1,20 @@
 #include "output.h"
 
+bool checkUnderglowRoleApplys(State* state, int channel){
+    OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
+    LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
+
+    if(channelCfg.roles.underglow && levelCfg.roles.underglow){
+        return true;
+    }
+    return false;
+}
+
 void showUnderglowSolid(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
 
     CRGB color = reorderColor(channelCfg.underglowConfig.primaryColor, channelCfg.colorOrder);
-    for(int i=0;i<NUM_STRIP_LEDS;i++){
+    for(int i=0;i<channelCfg.stripLedCount;i++){
         setLedColor(channel, i, color);
     }
 }
@@ -18,8 +28,14 @@ void showUnderglowBreathe(State* state, int channel){
         initialColor = channelCfg.underglowConfig.secondaryColor;
     }
 
-    CRGB color = reorderColor(initialColor, channelCfg.colorOrder).scale8(state->animationState.underglow.breatheBrightness);
-    for(int i=0;i<NUM_STRIP_LEDS;i++){
+    uint8_t raw = state->animationState.underglow.breatheBrightness;
+    uint8_t gamma = ease8InOutCubic(raw); // or dim8_video(raw)
+    CRGB dimmed = initialColor;
+    dimmed.nscale8_video(gamma);
+    CRGB color = reorderColor(dimmed, channelCfg.colorOrder);
+
+    //CRGB color = reorderColor(initialColor.nscale8_video(state->animationState.underglow.breatheBrightness), channelCfg.colorOrder);
+    for(int i=0;i<channelCfg.stripLedCount;i++){
         setLedColor(channel, i, color);
     }
 }
@@ -61,16 +77,21 @@ void showUnderglowPalette(State* state, int channel){
     // }
 
     CRGB color = reorderColor(ColorFromPalette(palette, state->animationState.underglow.palettePos / speed, 255, LINEARBLEND), channelCfg.colorOrder);
-    for(int i=0;i<NUM_STRIP_LEDS;i++){
+    for(int i=0;i<channelCfg.stripLedCount;i++){
         setLedColor(channel, i, color);
     }
 }
 
-void showUnderglow(State* state, int channel){
+void showRGBUnderglow(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(!state->inputState.enabled || !levelCfg.animations.underglow){
+    if(!state->inputState.enabled){
+        clearStrip(channel);
+        return;
+    }
+
+    if(!checkUnderglowRoleApplys(state, channel)){
         clearStrip(channel);
         return;
     }
@@ -85,6 +106,22 @@ void showUnderglow(State* state, int channel){
         case UNDERGLOW_SOLID:
         default:
             showUnderglowSolid(state, channel);
+            break;
+    }
+}
+
+void showUnderglow(State* state, int channel){
+    OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
+
+    switch(channelCfg.type){
+        case SINGLE_LED:
+            // Single LED not supported for underglow
+            break;
+        case RGB_LED:
+            showRGBUnderglow(state, channel);
+            break;
+        default:
+            //Serial.println("Invalid output type");
             break;
     }
 }

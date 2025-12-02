@@ -2,8 +2,6 @@
 #define CONFIG_H
 #include "Arduino.h"
 #include <FastLED.h>
-// #include <Preferences.h>
-#include <SPIFFS.h>
 #include <ArduinoJson.h> // ArduinoJson library
 
 #define ENABLE_FORCE_CONFIG true
@@ -12,14 +10,14 @@
 #define FORCE_FILE_PATH "/config/forced.json"
 
 #define ENABLE_DEMO_MODE true
-#define TIME_TIL_DEMO 1000
+#define TIME_TIL_DEMO 500
 
 //led strip configs
 #define COLOR_ORDER RGB
 #define CHIPSET WS2812B
 #define VOLTS 5
 #define MAX_AMPS 500 //value in milliamps
-#define BRIGHTNESS 100
+#define BRIGHTNESS 255
 
 //INPUT CONFIG
 #define SERIAL2_RX 16
@@ -144,10 +142,7 @@ struct InputConfig {
   bool escInverted;
 
   int enableChannel;
-  bool enabledInverted;
-
   int levelChannel;
-  bool levelInverted;
 };
 
 struct Roles {
@@ -161,33 +156,38 @@ struct Roles {
   bool running;
   bool aux1;
   bool aux2;
-  bool strobe1;
-  bool strobe2;
+  // bool strobe1;
+  // bool strobe2;
+
+  bool underglow;
+  bool throttleBrake;
+  bool exhaust;
+  bool emergency;
 };
 
 enum OutputType {
-  LED_STRIP,
+  RGB_LED,
   SINGLE_LED
 };
 
-enum StripAnimation {
-  NONE,
-  UNDERGLOW,
-  THROTTLE_BRAKE,
-  EXHAUST,
-  EMERGENCY,
-};
+// enum StripAnimation {
+//   NONE,
+//   UNDERGLOW,
+//   THROTTLE_BRAKE,
+//   EXHAUST,
+//   EMERGENCY,
+// };
 
-struct Animations{
-  bool underglow;
-  bool throttleBrakeLight;
-  bool exhaustFlame;
-  bool emergencyLights;
-};
+// struct Animations{
+//   bool underglow;
+//   bool throttleBrakeLight;
+//   bool exhaustFlame;
+//   bool emergencyLights;
+// };
 
 struct LevelConfig {
   Roles roles;
-  Animations animations;
+  // Animations animations;
 };
 
 struct InputValues {
@@ -270,21 +270,21 @@ enum UnderGlowType {
   UNDERGLOW_PALETTE,
 };
 
-enum UnderGlowPalette {
-  UNDERGLOW_RAINBOW,
-  UNDERGLOW_CLOUD,
-  UNDERGLOW_LAVA,
-  UNDERGLOW_OCEAN,
-  UNDERGLOW_FOREST,
-  UNDERGLOW_PARTY,
-  UNDERGLOW_HEAT
+enum Palette {
+  PALLETTE_RAINBOW,
+  PALLETTE_CLOUD,
+  PALLETTE_LAVA,
+  PALLETTE_OCEAN,
+  PALLETTE_FOREST,
+  PALLETTE_PARTY,
+  PALLETTE_HEAT
 };
 
 struct UnderglowConfig {
   UnderGlowType type;
   CRGB primaryColor;
   CRGB secondaryColor;
-  UnderGlowPalette palette;
+  Palette palette;
   uint8_t speed;
 };
 
@@ -322,13 +322,25 @@ struct EmergencyConfig {
   EmergencyType type;
   CRGB primaryColor;
   CRGB secondaryColor;
+  int strobePos;
   //uint8_t speed;
+};
+
+enum TurnSignalType {
+  TurnSignalType_BLINK,
+};
+
+struct TurnSignalConfig {
+  TurnSignalType type;
+  CRGB primaryColor;
+  CRGB secondaryColor;
+  Palette palette;
 };
 
 struct OutputChannelConfig {
   int pin;
   OutputType type;
-  StripAnimation stripAnimation;
+  // StripAnimation stripAnimation;
   Roles roles;
   int stripLedCount;
   EOrder colorOrder;
@@ -337,6 +349,7 @@ struct OutputChannelConfig {
   ThrottleBrakeConfig throttleBrakeConfig;
   ExhaustConfig exhaustConfig;
   EmergencyConfig emergencyConfig;
+  TurnSignalConfig turnSignalConfig;
 };
 
 struct OutputConfig {
@@ -368,17 +381,14 @@ struct State{
   DemoState demoState;
 };
 
-Config GetDefaultConfig();
-
 Config GetBaseConfig();
-
-Config CreateOrLoadCfg();
 
 void PrintConfig(Config cfg);
 
 const char* ColorOrderToString(EOrder order);
+String ColorToHexString(const CRGB& color);
 
-Config parseConfig(JsonDocument doc);
+Config ParseConfig(JsonDocument doc);
 void parseInputConfig(Config *cfg, JsonVariant doc);
 void parseLevelConfig(Config *cfg, JsonVariant doc);
 void parseOutConfig(Config *cfg, JsonVariant doc, bool web);
@@ -387,11 +397,5 @@ JsonDocument ConfigToJson(Config *cfg);
 JsonDocument InputConfigToJson(Config *cfg);
 JsonDocument LevelConfigToJson(Config *cfg, int levelNum);
 JsonDocument OutConfigToJson(Config *cfg, int outNum);
-
-StripAnimation GetStripAnimationFromString(const std::string& value);
-
-void SaveConfig(Config cfg);
-
-void SaveConfigWithRestart(Config cfg);
 
 #endif

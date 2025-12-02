@@ -22,14 +22,14 @@ void calculateBlinkRoleAnimation(BlinkState* light, bool on) {
     }
 }
 
-void calculateStrobesAnimation(State* state){
-    // Alternate the blink on every interval
-    if((millis() / STROBE_FLASH_INTERVAL) % 2 == 0){
-        state->animationState.roleStates.strobe1.blinkOn = true;
-        state->animationState.roleStates.strobe2.blinkOn = false;
-    } else {
-        state->animationState.roleStates.strobe1.blinkOn = false;
-        state->animationState.roleStates.strobe2.blinkOn = true;
-    }
-    return;
-}
+// void calculateStrobesAnimation(State* state){
+//     // Alternate the blink on every interval
+//     if((millis() / STROBE_FLASH_INTERVAL) % 2 == 0){
+//         state->animationState.roleStates.strobe1.blinkOn = true;
+//         state->animationState.roleStates.strobe2.blinkOn = false;
+//     } else {
+//         state->animationState.roleStates.strobe1.blinkOn = false;
+//         state->animationState.roleStates.strobe2.blinkOn = true;
+//     }
+//     return;
+// }

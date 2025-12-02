@@ -1,5 +1,15 @@
 #include "output.h"
 
+bool checkThrottleBrakeLightRoleApplys(State* state, int channel){
+    OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
+    LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
+
+    if(channelCfg.roles.throttleBrake && levelCfg.roles.throttleBrake){
+        return true;
+    }
+    return false;
+}
+
 void showThrottleBrakeLightTop(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
 
@@ -81,11 +91,16 @@ void showThrottleBrakeLightMid(State* state, int channel){
     }
 }
 
-void showThrottleBrakeLight(State* state, int channel){
+void showRGBThrottleBrakeLight(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(!state->inputState.enabled || !levelCfg.animations.throttleBrakeLight){
+    if(!state->inputState.enabled){
+        clearStrip(channel);
+        return;
+    }
+
+    if(!checkThrottleBrakeLightRoleApplys(state, channel)){
         clearStrip(channel);
         return;
     }
@@ -101,6 +116,21 @@ void showThrottleBrakeLight(State* state, int channel){
         default:
             showThrottleBrakeLightMid(state, channel);
             break;
-            
+    }
+}
+
+void showThrottleBrakeLight(State* state, int channel){
+    OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
+
+    switch(channelCfg.type){
+        case SINGLE_LED:
+            // Single LED not supported for throttle/brake lights
+            break;
+        case RGB_LED:
+            showRGBThrottleBrakeLight(state, channel);
+            break;
+        default:
+            //Serial.println("Invalid output type");
+            break;
     }
 }

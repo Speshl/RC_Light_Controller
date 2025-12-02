@@ -232,12 +232,31 @@ CRGBPalette16 getExhaustPalette(ExhaustPalette palette, FlameType type) {
   }
 }
 
-void showExhaustFlame(State* state, int channel){
+bool checkExhaustRoleApplys(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(!state->inputState.enabled || !levelCfg.animations.exhaustFlame ||
-        state->animationState.flame.intensity == 0 || state->animationState.flame.type == NO_FLAME){
+    if(channelCfg.roles.exhaust && levelCfg.roles.exhaust){
+        return true;
+    }
+    return false;
+}
+
+void showRGBExhaust(State* state, int channel){
+    OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
+    LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
+
+    if(!state->inputState.enabled){
+        clearStrip(channel);
+        return;
+    }
+    
+    if(!checkExhaustRoleApplys(state, channel)){
+        clearStrip(channel);
+        return;
+    }
+
+    if (state->animationState.flame.intensity == 0 || state->animationState.flame.type == NO_FLAME){
         clearStrip(channel);
         return;
     }
@@ -248,5 +267,22 @@ void showExhaustFlame(State* state, int channel){
     flameColor = reorderColor(flameColor, channelCfg.colorOrder);
     for(int i=0; i<NUM_STRIP_LEDS; i++){
         setLedColor(channel, i, flameColor);
+    }
+}
+
+void showExhaust(State* state, int channel){
+    OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
+    LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
+
+    switch(channelCfg.type){
+        case SINGLE_LED:
+            //showSingleExhaust(state, channel);
+            break;
+        case RGB_LED:
+            showRGBExhaust(state, channel);
+            break;
+        default:
+            //Serial.println("Invalid output type");
+            break;
     }
 }

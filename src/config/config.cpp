@@ -13,183 +13,303 @@ Config GetBaseConfig(){
   return cfg;
 }
 
-void saveConfigToFile(Config *cfg, const char* filename) {
-  Serial.println("Saving config to file");
-  String jsonString;
-  JsonDocument doc = ConfigToJson(cfg);
-  serializeJson(doc, jsonString);
+void PrintUnderglowConfig(UnderglowConfig underglowConfig, int channelIndex){
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.println("] Underglow Config:");
 
-  // Open the file for writing
-  File file = SPIFFS.open(filename, "w");
-  if (!file) {
-    Serial.println("Failed to open file for writing");
-    return;
-  }
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] Primary Color: ");
+  Serial.println(ColorToHexString(underglowConfig.primaryColor));
 
-  // Write the JSON string to the file
-  file.print(jsonString);
-  file.close();
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] Secondary Color: ");
+  Serial.println(ColorToHexString(underglowConfig.secondaryColor));
 
-  Serial.println("Config saved to file");
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] Type: ");
+  Serial.println(underglowConfig.type);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] Palette: ");
+  Serial.println(underglowConfig.palette);
 }
 
-void SaveConfig(Config cfg){
-  saveConfigToFile(&cfg, CONFIG_FILE_PATH);
+void PrintThrottleBrakeConfig(ThrottleBrakeConfig tbConfig, int channelIndex){
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.println("] Throttle Brake Config:");
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] Throttle Color: ");
+  Serial.println(ColorToHexString(tbConfig.throttleColor));
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] Brake Color: ");
+  Serial.println(ColorToHexString(tbConfig.brakeColor));
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] Type: ");
+  Serial.println(tbConfig.type);
 }
 
-void SaveConfigWithRestart(Config cfg){
-  cfg.sysConfig.forcedShutdown = true; // TODO: Keep track of forcedShutdown
-//  SaveConfig(cfg);
-  Serial.println("Restarting to apply new config...");
-  ESP.restart();
+void PrintExhaustConfig(ExhaustConfig exhaustConfig, int channelIndex){
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.println("] Exhaust Config:");
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] Palette: ");
+  Serial.println(exhaustConfig.palette);
 }
 
-Config loadConfigFromFile(const char* filename) {
-  Serial.println("Opening config file");
-  File file = SPIFFS.open(filename, "r");
-  if (!file) {
-    Serial.println("Failed to open config file");
-    return GetBaseConfig(); // Return default config or handle error as needed
-  }
+void PrintEmergencyConfig(EmergencyConfig emergencyConfig, int channelIndex){
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.println("] Emergency Config:");
 
-  JsonDocument doc;
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] Primary Color: ");
+  Serial.println(ColorToHexString(emergencyConfig.primaryColor));
 
-  // Deserialize the JSON document
-  // Serial.println("Deserializing config file");
-  DeserializationError error = deserializeJson(doc, file);
-  if (error) {
-    Serial.println("Failed to parse config file");
-    file.close();
-    return GetBaseConfig(); // Return default config or handle error as needed
-  }
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] Secondary Color: ");
+  Serial.println(ColorToHexString(emergencyConfig.secondaryColor));
 
-  // Close the file
-  file.close();
-
-  // Parse the JSON document into a Config object
-  return parseConfig(doc);
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] Type: ");
+  Serial.println(emergencyConfig.type);
 }
 
-Config GetDefaultConfig(){
-  return loadConfigFromFile(DEFAULT_CONFIG_FILE_PATH);
+void PrintChannelConfig(OutputChannelConfig channelConfig, int channelIndex){
+  channelIndex++; // Convert to 1-based index for display
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Pin: ");
+  Serial.println(channelConfig.pin);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Type: ");
+  Serial.println(int32_t(channelConfig.type));
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Order: ");
+  Serial.println(ColorOrderToString(channelConfig.colorOrder));
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("StripLEDCount: ");
+  Serial.println(channelConfig.stripLedCount);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.println("] Roles: ");
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Left Turn: ");
+  Serial.println(channelConfig.roles.leftTurn);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Right Turn: ");
+  Serial.println(channelConfig.roles.rightTurn);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Brake: ");
+  Serial.println(channelConfig.roles.brake);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Tail: ");
+  Serial.println(channelConfig.roles.tail);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Head: ");
+  Serial.println(channelConfig.roles.head);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Reverse: ");
+  Serial.println(channelConfig.roles.reverse);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Hazard: ");
+  Serial.println(channelConfig.roles.hazard);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Running: ");
+  Serial.println(channelConfig.roles.running);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Aux1: ");
+  Serial.println(channelConfig.roles.aux1);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Aux2: ");
+  Serial.println(channelConfig.roles.aux2);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Emergency: ");
+  Serial.println(channelConfig.roles.emergency);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Throttle Brake: ");
+  Serial.println(channelConfig.roles.throttleBrake);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Underglow: ");
+  Serial.println(channelConfig.roles.underglow);
+
+  Serial.print("[CH");
+  Serial.print(channelIndex);
+  Serial.print("] ");
+  Serial.print("Exhaust: ");
+  Serial.println(channelConfig.roles.exhaust);
+
+  PrintUnderglowConfig(channelConfig.underglowConfig, channelIndex);
+  PrintThrottleBrakeConfig(channelConfig.throttleBrakeConfig, channelIndex);
+  PrintExhaustConfig(channelConfig.exhaustConfig, channelIndex);
+  PrintEmergencyConfig(channelConfig.emergencyConfig, channelIndex);
 }
 
-Config CreateOrLoadCfg(){
-  if (!SPIFFS.begin(true)) {
-    Serial.println("an error has occurred while mounting SPIFFS");
-    while(true);
-  }
+void PrintInputConfig(InputConfig inputConfig){
+  Serial.println("Input Config:");
+  Serial.print("Type: ");
+  Serial.println(inputConfig.type);
+  Serial.print("Steer Channel: ");
+  Serial.println(inputConfig.steerChannel);
+  Serial.print("Steer Inverted: ");
+  Serial.println(inputConfig.steerInverted);
+  Serial.print("ESC Channel: ");
+  Serial.println(inputConfig.escChannel);
+  Serial.print("ESC Inverted: ");
+  Serial.println(inputConfig.escInverted);
+  Serial.print("Enable Channel: ");
+  Serial.println(inputConfig.enableChannel);
+  Serial.print("Level Channel: ");
+  Serial.println(inputConfig.levelChannel);
+}
 
-  if (SPIFFS.exists(FORCE_FILE_PATH) && ENABLE_FORCE_CONFIG){
-    Serial.println("FORCED CONFIG DETECTED");
-    config = loadConfigFromFile(FORCE_FILE_PATH);
-    return config;
-  }
+void PrintLevelConfig(LevelConfig levelConfig, int levelIndex){
+  levelIndex++; // Convert to 1-based index for display
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Left Turn: ");
+  Serial.println(levelConfig.roles.leftTurn);
 
-  if (!SPIFFS.exists(CONFIG_FILE_PATH)) {
-    Serial.println("Config file not found, creating from defaults");
-    config = GetDefaultConfig();
-    saveConfigToFile(&config, CONFIG_FILE_PATH);
-  }
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Right Turn: ");
+  Serial.println(levelConfig.roles.rightTurn);
 
-  Serial.println("Config file found, loading config");
-  config = loadConfigFromFile(CONFIG_FILE_PATH);
-  //PrintConfig(config);
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Brake: ");
+  Serial.println(levelConfig.roles.brake);
 
-  return config;
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Tail: ");
+  Serial.println(levelConfig.roles.tail);
+
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Head: ");
+  Serial.println(levelConfig.roles.head);
+
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Reverse: ");
+  Serial.println(levelConfig.roles.reverse);
+
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Hazard: ");
+  Serial.println(levelConfig.roles.hazard);
+
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Running: ");
+  Serial.println(levelConfig.roles.running);
+
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Aux1: ");
+  Serial.println(levelConfig.roles.aux1);
+
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Aux2: ");
+  Serial.println(levelConfig.roles.aux2);
+
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Underglow: ");
+  Serial.println(levelConfig.roles.underglow);
+
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Throttle Brake Light: ");
+  Serial.println(levelConfig.roles.throttleBrake);
+
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Emergency Lights: ");
+  Serial.println(levelConfig.roles.emergency);
+
+  Serial.print("[LV");
+  Serial.print(levelIndex);
+  Serial.print("] Exhaust Flame: ");
+  Serial.println(levelConfig.roles.exhaust);
 }
 
 void PrintConfig(Config cfg){
-  Serial.println("Config:");
-
-  Serial.println("Input Config:");
-  Serial.print("Type: ");
-  Serial.println(cfg.inputConfig.type);
-  Serial.print("Steer Channel: ");
-  Serial.println(cfg.inputConfig.steerChannel);
-  Serial.print("Steer Inverted: ");
-  Serial.println(cfg.inputConfig.steerInverted);
-  Serial.print("ESC Channel: ");
-  Serial.println(cfg.inputConfig.escChannel);
-  Serial.print("ESC Inverted: ");
-  Serial.println(cfg.inputConfig.escInverted);
-  Serial.print("Enable Channel: ");
-  Serial.println(cfg.inputConfig.enableChannel);
-  Serial.print("Enabled Inverted: ");
-  Serial.println(cfg.inputConfig.enabledInverted);
-  Serial.print("Level Channel: ");
-  Serial.println(cfg.inputConfig.levelChannel);
-  Serial.print("Level Inverted: ");
-  Serial.println(cfg.inputConfig.levelInverted);
-
-  Serial.println("Output Config:");
-  for(int i=0; i<MAX_CHANNELS; i++){
-    Serial.print("Channel ");
-    Serial.println(i);
-    Serial.print("Pin: ");
-    Serial.println(cfg.outputConfig.channelConfigs[i].pin);
-    Serial.print("Type: ");
-    Serial.println(int32_t(cfg.outputConfig.channelConfigs[i].type));
-    Serial.print("Strip Animation: ");
-    Serial.println(int32_t(cfg.outputConfig.channelConfigs[i].stripAnimation));
-    Serial.print("Order: ");
-    Serial.println(ColorOrderToString(cfg.outputConfig.channelConfigs[i].colorOrder));
-    Serial.println("Roles: ");
-    Serial.print("Aux1: ");
-    Serial.println(cfg.outputConfig.channelConfigs[i].roles.aux1);
-    Serial.print("Aux2: ");
-    Serial.println(cfg.outputConfig.channelConfigs[i].roles.aux2);
-    Serial.print("Brake: ");
-    Serial.println(cfg.outputConfig.channelConfigs[i].roles.brake);
-    Serial.print("Head: ");
-    Serial.println(cfg.outputConfig.channelConfigs[i].roles.head);
-    Serial.print("Hazard: ");
-    Serial.println(cfg.outputConfig.channelConfigs[i].roles.hazard);
-    Serial.print("Left Turn: ");
-    Serial.println(cfg.outputConfig.channelConfigs[i].roles.leftTurn);
-    Serial.print("Reverse: ");
-    Serial.println(cfg.outputConfig.channelConfigs[i].roles.reverse);
-    Serial.print("Right Turn: ");
-    Serial.println(cfg.outputConfig.channelConfigs[i].roles.rightTurn);
-    Serial.print("Running: ");
-    Serial.println(cfg.outputConfig.channelConfigs[i].roles.running);
-    Serial.print("Tail: ");
-    Serial.println(cfg.outputConfig.channelConfigs[i].roles.tail);\
-    Serial.print("StripLEDCount: ");
-    Serial.println(cfg.outputConfig.channelConfigs[i].stripLedCount);
+  PrintInputConfig(cfg.inputConfig);
+  for(int i=0; i<NUM_LEVELS; i++){
+    PrintLevelConfig(cfg.levelConfigs[i], i);
   }
 
-  Serial.println("Level Config:");
-  for(int i=0; i<NUM_LEVELS; i++){
-    Serial.print("Level ");
-    Serial.println(i);
-    Serial.print("Roles: ");
-    Serial.print("Hazard: ");
-    Serial.println(cfg.levelConfigs[i].roles.hazard);
-    Serial.print(" Left Turn: ");
-    Serial.println(cfg.levelConfigs[i].roles.leftTurn);
-    Serial.print(" Right Turn: ");
-    Serial.println(cfg.levelConfigs[i].roles.rightTurn);
-    Serial.print(" Brake: ");
-    Serial.println(cfg.levelConfigs[i].roles.brake);
-    Serial.print(" Head: ");
-    Serial.println(cfg.levelConfigs[i].roles.head);
-    Serial.print(" Reverse: ");
-    Serial.println(cfg.levelConfigs[i].roles.reverse);
-    Serial.print(" Tail: ");
-    Serial.println(cfg.levelConfigs[i].roles.tail);
-    Serial.print(" Aux1: ");
-    Serial.println(cfg.levelConfigs[i].roles.aux1);
-    Serial.print(" Aux2: ");
-    Serial.println(cfg.levelConfigs[i].roles.aux2);
-    Serial.println("Animations:");
-    Serial.print(" Exhaust Flame: ");
-    Serial.println(cfg.levelConfigs[i].animations.exhaustFlame);
-    Serial.print(" Underglow: ");
-    Serial.println(cfg.levelConfigs[i].animations.underglow);
-    Serial.print(" Throttle Brake Light: ");
-    Serial.println(cfg.levelConfigs[i].animations.throttleBrakeLight);
-    Serial.print(" Emergency Lights: ");
-    Serial.println(cfg.levelConfigs[i].animations.emergencyLights);
+  for(int i=0; i<MAX_CHANNELS; i++){
+    PrintChannelConfig(cfg.outputConfig.channelConfigs[i], i);
   }
 }

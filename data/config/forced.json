@@ -1,0 +1,568 @@
+{
+    "input_config": {
+        "signal_type": "CRSF",
+        "steer_channel": 1,
+        "invert_steer": "off",
+        "esc_channel": 2,
+        "invert_esc": "off",
+        "trigger_channel": 10,
+        "level_channel": 11
+    },
+    "level_configs": [
+        {
+            "level_num": 1,
+            "level_leftTurn": "on",
+            "level_rightTurn": "on",
+            "level_brake": "on",
+            "level_tail": "off",
+            "level_head": "on",
+            "level_reverse": "on",
+            "level_hazard": "on",
+            "level_running": "off",
+            "level_aux1": "off",
+            "level_aux2": "off",
+            "level_underglow": "on",
+            "level_throttle_light": "off",
+            "level_exhaust": "on",
+            "level_emergency": "off"
+        },
+        {
+            "level_num": 2,
+            "level_leftTurn": "on",
+            "level_rightTurn": "on",
+            "level_brake": "on",
+            "level_tail": "on",
+            "level_head": "off",
+            "level_reverse": "on",
+            "level_hazard": "on",
+            "level_running": "on",
+            "level_aux1": "off",
+            "level_aux2": "on",
+            "level_underglow": "on",
+            "level_throttle_light": "off",
+            "level_exhaust": "on",
+            "level_emergency": "off"
+        },
+        {
+            "level_num": 3,
+            "level_leftTurn": "on",
+            "level_rightTurn": "on",
+            "level_brake": "on",
+            "level_tail": "on",
+            "level_head": "off",
+            "level_reverse": "on",
+            "level_hazard": "on",
+            "level_running": "on",
+            "level_aux1": "on",
+            "level_aux2": "on",
+            "level_underglow": "on",
+            "level_throttle_light": "on",
+            "level_exhaust": "on",
+            "level_emergency": "on"
+        }
+    ],
+    "out_configs": [
+        {
+            "out_num": 1,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 10,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "on",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_turn": {
+                "turn_type": "blink",
+                "turn_palette": "standard",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "breathe",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF000A",
+                "secondary_color": "#FF000A"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 2,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 2,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#00FF00",
+                "secondary_color": "#00FFFF"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 3,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 3,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#0000FF",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 4,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 4,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF1E00",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 5,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 5,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF1E00",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 6,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 6,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF1E00",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 7,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 7,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF1E00",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 8,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 8,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF1E00",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 9,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 9,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF1E00",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 10,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 10,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF1E00",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 11,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 11,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF1E00",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 12,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 12,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF1E00",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 13,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 13,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF1E00",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 14,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 14,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF1E00",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 15,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 15,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF1E00",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        },
+        {
+            "out_num": 16,
+            "out_type": "rgb",
+            "out_order": "GRB",
+            "out_num_leds": 16,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
+            "out_exhaust": null,
+            "out_throttle_brake": null,
+            "out_underglow": {
+                "ug_type": "solid",
+                "ug_palette": "rainbow",
+                "primary_color": "#FF1E00",
+                "secondary_color": "#000000"
+            },
+            "out_emergency": null
+        }
+    ]
+}

@@ -33,16 +33,6 @@ const char* FlamePaletteToString(ExhaustPalette palette) {
   }
 }
 
-const char* StripAnimationToString(StripAnimation animation) {
-  switch (animation) {
-    case UNDERGLOW: return "underglow";
-    case THROTTLE_BRAKE: return "throttle_brake";
-    case EXHAUST: return "exhaust";
-    case EMERGENCY: return "emergency";
-    default: return "none";
-  }
-}
-
 const char* UnderGlowTypeToString(UnderGlowType type) {
   switch (type) {
     case UNDERGLOW_BREATHE: return "breathe";
@@ -51,15 +41,15 @@ const char* UnderGlowTypeToString(UnderGlowType type) {
   }
 }
 
-const char* UnderGlowPaletteToString(UnderGlowPalette palette) {
+const char* UnderGlowPaletteToString(Palette palette) {
   switch (palette) {
-    case UNDERGLOW_RAINBOW: return "rainbow";
-    case UNDERGLOW_CLOUD: return "cloud";
-    case UNDERGLOW_LAVA: return "lava";
-    case UNDERGLOW_OCEAN: return "ocean";
-    case UNDERGLOW_FOREST: return "forest";
-    case UNDERGLOW_PARTY: return "party";
-    case UNDERGLOW_HEAT: return "heat";
+    case PALLETTE_RAINBOW: return "rainbow";
+    case PALLETTE_CLOUD: return "cloud";
+    case PALLETTE_LAVA: return "lava";
+    case PALLETTE_OCEAN: return "ocean";
+    case PALLETTE_FOREST: return "forest";
+    case PALLETTE_PARTY: return "party";
+    case PALLETTE_HEAT: return "heat";
     default: return "rainbow";
   }
 }
@@ -74,7 +64,6 @@ const char* ThrottleBrakeTypeToString(ThrottleBrakeType type) {
 
 JsonDocument ConfigToJson(Config *cfg){
   JsonDocument jsonCfg;
-
   jsonCfg["input_config"] = InputConfigToJson(cfg);
   JsonArray levelCfgs = jsonCfg["level_configs"].to<JsonArray>();
   JsonArray outCfgs = jsonCfg["out_configs"].to<JsonArray>();
@@ -104,7 +93,6 @@ JsonDocument InputConfigToJson(Config *cfg){
 
 JsonDocument LevelConfigToJson(Config *cfg, int levelNum){
   JsonDocument levelCfg;
-
   levelCfg["level_num"] = levelNum+1;
   levelCfg["level_leftTurn"] = BoolToString(cfg->levelConfigs[levelNum].roles.leftTurn);
   levelCfg["level_rightTurn"] = BoolToString(cfg->levelConfigs[levelNum].roles.rightTurn);
@@ -116,13 +104,10 @@ JsonDocument LevelConfigToJson(Config *cfg, int levelNum){
   levelCfg["level_running"] = BoolToString(cfg->levelConfigs[levelNum].roles.running);
   levelCfg["level_aux1"] = BoolToString(cfg->levelConfigs[levelNum].roles.aux1);
   levelCfg["level_aux2"] = BoolToString(cfg->levelConfigs[levelNum].roles.aux2);
-  levelCfg["level_strobe1"] = BoolToString(cfg->levelConfigs[levelNum].roles.strobe1);
-  levelCfg["level_strobe2"] = BoolToString(cfg->levelConfigs[levelNum].roles.strobe2);
-  levelCfg["level_underglow"] = BoolToString(cfg->levelConfigs[levelNum].animations.underglow);
-  levelCfg["level_throttle_light"] = BoolToString(cfg->levelConfigs[levelNum].animations.throttleBrakeLight);
-  levelCfg["level_exhaust"] = BoolToString(cfg->levelConfigs[levelNum].animations.exhaustFlame);
-  levelCfg["level_emergency"] = BoolToString(cfg->levelConfigs[levelNum].animations.emergencyLights);
-
+  levelCfg["level_underglow"] = BoolToString(cfg->levelConfigs[levelNum].roles.underglow);
+  levelCfg["level_throttle_light"] = BoolToString(cfg->levelConfigs[levelNum].roles.throttleBrake);
+  levelCfg["level_exhaust"] = BoolToString(cfg->levelConfigs[levelNum].roles.exhaust);
+  levelCfg["level_emergency"] = BoolToString(cfg->levelConfigs[levelNum].roles.emergency);
   return levelCfg;
 }
 
@@ -143,66 +128,52 @@ JsonDocument RoleConfigToJson(Config *cfg, int outNum){
   roleCfg["running"] = BoolToString(cfg->outputConfig.channelConfigs[outNum].roles.running);
   roleCfg["aux1"] = BoolToString(cfg->outputConfig.channelConfigs[outNum].roles.aux1);
   roleCfg["aux2"] = BoolToString(cfg->outputConfig.channelConfigs[outNum].roles.aux2);
-  roleCfg["strobe1"] = BoolToString(cfg->outputConfig.channelConfigs[outNum].roles.strobe1);
-  roleCfg["strobe2"] = BoolToString(cfg->outputConfig.channelConfigs[outNum].roles.strobe2);
-
+  roleCfg["underglow"] = BoolToString(cfg->outputConfig.channelConfigs[outNum].roles.underglow);
+  roleCfg["throttle_brake"] = BoolToString(cfg->outputConfig.channelConfigs[outNum].roles.throttleBrake);
+  roleCfg["exhaust"] = BoolToString(cfg->outputConfig.channelConfigs[outNum].roles.exhaust);
+  roleCfg["emergency"] = BoolToString(cfg->outputConfig.channelConfigs[outNum].roles.emergency);
   return roleCfg;
 }
 
 JsonDocument ExhaustConfigToJson(Config *cfg, int outNum){
   JsonDocument exhaustCfg;
-
-  if(cfg->outputConfig.channelConfigs[outNum].type != LED_STRIP || cfg->outputConfig.channelConfigs[outNum].stripAnimation != EXHAUST){
-    return exhaustCfg;
-  }
-
   exhaustCfg["exhaust_palette"] = FlamePaletteToString(cfg->outputConfig.channelConfigs[outNum].exhaustConfig.palette);
-
   return exhaustCfg;
 }
 
 JsonDocument ThrottleBrakeConfigToJson(Config *cfg, int outNum){
   JsonDocument tbCfg;
-
-  if(cfg->outputConfig.channelConfigs[outNum].type != LED_STRIP || cfg->outputConfig.channelConfigs[outNum].stripAnimation != THROTTLE_BRAKE){
-    return tbCfg;
-  }
-
   tbCfg["tb_type"] = ThrottleBrakeTypeToString(cfg->outputConfig.channelConfigs[outNum].throttleBrakeConfig.type);
-
   tbCfg["throttle_color"] = ColorToHexString(cfg->outputConfig.channelConfigs[outNum].throttleBrakeConfig.throttleColor);
   tbCfg["brake_color"] = ColorToHexString(cfg->outputConfig.channelConfigs[outNum].throttleBrakeConfig.brakeColor);
-
   return tbCfg;
 }
 
 JsonDocument UnderglowConfigToJson(Config *cfg, int outNum){
   JsonDocument ugCfg;
-
-  if(cfg->outputConfig.channelConfigs[outNum].type != LED_STRIP || cfg->outputConfig.channelConfigs[outNum].stripAnimation != UNDERGLOW){
-    return ugCfg;
-  }
-
   ugCfg["ug_type"] = UnderGlowTypeToString(cfg->outputConfig.channelConfigs[outNum].underglowConfig.type);
   ugCfg["primary_color"] = ColorToHexString(cfg->outputConfig.channelConfigs[outNum].underglowConfig.primaryColor);
   ugCfg["secondary_color"] = ColorToHexString(cfg->outputConfig.channelConfigs[outNum].underglowConfig.secondaryColor);
   ugCfg["ug_palette"] = UnderGlowPaletteToString(cfg->outputConfig.channelConfigs[outNum].underglowConfig.palette);
-
   return ugCfg;
 }
 
 JsonDocument EmergencyConfigToJson(Config *cfg, int outNum){
   JsonDocument emCfg;
-
-  if(cfg->outputConfig.channelConfigs[outNum].type != LED_STRIP || cfg->outputConfig.channelConfigs[outNum].stripAnimation != EMERGENCY){
-    return emCfg;
-  }
-
   emCfg["em_type"] = cfg->outputConfig.channelConfigs[outNum].emergencyConfig.type == EMERGENCY_WRAP ? "wrap" : "solid";
   emCfg["primary_color"] = ColorToHexString(cfg->outputConfig.channelConfigs[outNum].emergencyConfig.primaryColor);
   emCfg["secondary_color"] = ColorToHexString(cfg->outputConfig.channelConfigs[outNum].emergencyConfig.secondaryColor);
-
+  emCfg["strobe_pos"] = cfg->outputConfig.channelConfigs[outNum].emergencyConfig.strobePos;
   return emCfg;
+}
+
+JsonDocument TurnSignalConfigToJson(Config *cfg, int outNum){
+  JsonDocument tsCfg;
+  tsCfg["turn_type"] = "blink"; //TurnSignalTypeToString(cfg->outputConfig.channelConfigs[outNum].turnSignalConfig.type);
+  tsCfg["primary_color"] = ColorToHexString(cfg->outputConfig.channelConfigs[outNum].turnSignalConfig.primaryColor);
+  tsCfg["secondary_color"] = ColorToHexString(cfg->outputConfig.channelConfigs[outNum].turnSignalConfig.secondaryColor);
+  tsCfg["turn_palette"] = UnderGlowPaletteToString(cfg->outputConfig.channelConfigs[outNum].turnSignalConfig.palette);
+  return tsCfg;
 }
 
 JsonDocument OutConfigToJson(Config *cfg, int outNum){
@@ -213,12 +184,10 @@ JsonDocument OutConfigToJson(Config *cfg, int outNum){
   outCfg["out_order"] = String(ColorOrderToString(cfg->outputConfig.channelConfigs[outNum].colorOrder));
   outCfg["out_num_leds"] = cfg->outputConfig.channelConfigs[outNum].stripLedCount;
 
-  outCfg["out_animation"] = StripAnimationToString(cfg->outputConfig.channelConfigs[outNum].stripAnimation);
   outCfg["out_roles"] = RoleConfigToJson(cfg, outNum);
   outCfg["out_exhaust"] = ExhaustConfigToJson(cfg, outNum);
   outCfg["out_throttle_brake"] = ThrottleBrakeConfigToJson(cfg, outNum);
   outCfg["out_underglow"] = UnderglowConfigToJson(cfg, outNum);
   outCfg["out_emergency"] = EmergencyConfigToJson(cfg, outNum);
-
   return outCfg;
 }

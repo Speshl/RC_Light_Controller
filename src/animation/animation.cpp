@@ -4,7 +4,7 @@ void calculateRoleAnimations(State* state) {
     calculateBlinkRoleAnimation(&state->animationState.roleStates.leftTurn, state->inputState.leftTurn);
     calculateBlinkRoleAnimation(&state->animationState.roleStates.rightTurn, state->inputState.rightTurn);
     calculateBlinkRoleAnimation(&state->animationState.roleStates.hazards, state->inputState.hazards);
-    calculateStrobesAnimation(state);
+    // calculateStrobesAnimation(state);
     return;
 }
 

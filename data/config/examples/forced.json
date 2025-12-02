@@ -21,8 +21,6 @@
             "level_running": "off",
             "level_aux1": "off",
             "level_aux2": "off",
-            "level_strobe1": "off",
-            "level_strobe2": "off",
             "level_underglow": "off",
             "level_throttle_light": "off",
             "level_exhaust": "on",
@@ -40,8 +38,6 @@
             "level_running": "on",
             "level_aux1": "off",
             "level_aux2": "on",
-            "level_strobe1": "off",
-            "level_strobe2": "off",
             "level_underglow": "off",
             "level_throttle_light": "off",
             "level_exhaust": "on",
@@ -59,8 +55,6 @@
             "level_running": "on",
             "level_aux1": "on",
             "level_aux2": "on",
-            "level_strobe1": "on",
-            "level_strobe2": "on",
             "level_underglow": "on",
             "level_throttle_light": "on",
             "level_exhaust": "on",
@@ -73,7 +67,6 @@
             "out_type": "single",
             "out_order": "RGB",
             "out_num_leds": 1,
-            "out_animation": "none",
             "out_roles": {
                 "leftTurn": "on",
                 "rightTurn": "off",
@@ -85,8 +78,10 @@
                 "running": "off",
                 "aux1": "off",
                 "aux2": "off",
-                "strobe1": "off",
-                "strobe2": "off"
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "off",
+                "exhaust": "off"
             },
             "out_exhaust": null,
             "out_throttle_brake": null,
@@ -98,7 +93,6 @@
             "out_type": "single",
             "out_order": "RGB",
             "out_num_leds": 1,
-            "out_animation": "none",
             "out_roles": {
                 "leftTurn": "off",
                 "rightTurn": "off",
@@ -110,8 +104,10 @@
                 "running": "off",
                 "aux1": "off",
                 "aux2": "off",
-                "strobe1": "off",
-                "strobe2": "off"
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "off",
+                "exhaust": "off"
             },
             "out_exhaust": null,
             "out_throttle_brake": null,
@@ -123,7 +119,6 @@
             "out_type": "single",
             "out_order": "RGB",
             "out_num_leds": 1,
-            "out_animation": "none",
             "out_roles": {
                 "leftTurn": "off",
                 "rightTurn": "off",
@@ -135,8 +130,10 @@
                 "running": "off",
                 "aux1": "off",
                 "aux2": "off",
-                "strobe1": "off",
-                "strobe2": "off"
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "off",
+                "exhaust": "off"
             },
             "out_exhaust": null,
             "out_throttle_brake": null,
@@ -148,7 +145,6 @@
             "out_type": "single",
             "out_order": "RGB",
             "out_num_leds": 1,
-            "out_animation": "none",
             "out_roles": {
                 "leftTurn": "off",
                 "rightTurn": "on",
@@ -160,8 +156,10 @@
                 "running": "off",
                 "aux1": "off",
                 "aux2": "off",
-                "strobe1": "off",
-                "strobe2": "off"
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "off",
+                "exhaust": "off"
             },
             "out_exhaust": null,
             "out_throttle_brake": null,
@@ -173,7 +171,6 @@
             "out_type": "single",
             "out_order": "RGB",
             "out_num_leds": 1,
-            "out_animation": "none",
             "out_roles": {
                 "leftTurn": "on",
                 "rightTurn": "off",
@@ -185,8 +182,10 @@
                 "running": "off",
                 "aux1": "off",
                 "aux2": "off",
-                "strobe1": "off",
-                "strobe2": "off"
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "off",
+                "exhaust": "off"
             },
             "out_exhaust": null,
             "out_throttle_brake": null,
@@ -198,7 +197,6 @@
             "out_type": "single",
             "out_order": "RGB",
             "out_num_leds": 1,
-            "out_animation": "none",
             "out_roles": {
                 "leftTurn": "off",
                 "rightTurn": "off",
@@ -210,8 +208,10 @@
                 "running": "off",
                 "aux1": "off",
                 "aux2": "off",
-                "strobe1": "off",
-                "strobe2": "off"
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "off",
+                "exhaust": "off"
             },
             "out_exhaust": null,
             "out_throttle_brake": null,
@@ -223,7 +223,6 @@
             "out_type": "single",
             "out_order": "RGB",
             "out_num_leds": 1,
-            "out_animation": "none",
             "out_roles": {
                 "leftTurn": "off",
                 "rightTurn": "off",
@@ -235,8 +234,10 @@
                 "running": "off",
                 "aux1": "off",
                 "aux2": "off",
-                "strobe1": "off",
-                "strobe2": "off"
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "off",
+                "exhaust": "off"
             },
             "out_exhaust": null,
             "out_throttle_brake": null,
@@ -248,7 +249,6 @@
             "out_type": "single",
             "out_order": "RGB",
             "out_num_leds": 1,
-            "out_animation": "none",
             "out_roles": {
                 "leftTurn": "off",
                 "rightTurn": "off",
@@ -260,8 +260,10 @@
                 "running": "off",
                 "aux1": "off",
                 "aux2": "off",
-                "strobe1": "off",
-                "strobe2": "off"
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "off",
+                "exhaust": "off"
             },
             "out_exhaust": null,
             "out_throttle_brake": null,
@@ -273,7 +275,6 @@
             "out_type": "single",
             "out_order": "RGB",
             "out_num_leds": 1,
-            "out_animation": "none",
             "out_roles": {
                 "leftTurn": "off",
                 "rightTurn": "off",
@@ -285,8 +286,10 @@
                 "running": "off",
                 "aux1": "off",
                 "aux2": "off",
-                "strobe1": "off",
-                "strobe2": "off"
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "off",
+                "exhaust": "off"
             },
             "out_exhaust": null,
             "out_throttle_brake": null,
@@ -298,7 +301,6 @@
             "out_type": "single",
             "out_order": "RGB",
             "out_num_leds": 1,
-            "out_animation": "none",
             "out_roles": {
                 "leftTurn": "off",
                 "rightTurn": "on",
@@ -310,8 +312,10 @@
                 "running": "off",
                 "aux1": "off",
                 "aux2": "off",
-                "strobe1": "off",
-                "strobe2": "off"
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "off",
+                "exhaust": "off"
             },
             "out_exhaust": null,
             "out_throttle_brake": null,
@@ -320,11 +324,25 @@
         },
         {
             "out_num": 11,
-            "out_type": "strip",
+            "out_type": "rgb",
             "out_order": "GRB",
             "out_num_leds": 20,
-            "out_animation": "underglow",
-            "out_roles": null,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "off",
+                "exhaust": "off"
+            },
             "out_exhaust": null,
             "out_throttle_brake": null,
             "out_underglow": {
@@ -337,11 +355,25 @@
         },
         {
             "out_num": 12,
-            "out_type": "strip",
+            "out_type": "rgb",
             "out_order": "GRB",
             "out_num_leds": 20,
-            "out_animation": "underglow",
-            "out_roles": null,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
             "out_exhaust": null,
             "out_throttle_brake": null,
             "out_underglow": {
@@ -354,11 +386,25 @@
         },
         {
             "out_num": 13,
-            "out_type": "strip",
+            "out_type": "rgb",
             "out_order": "GRB",
             "out_num_leds": 20,
-            "out_animation": "underglow",
-            "out_roles": null,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "on",
+                "exhaust": "off"
+            },
             "out_exhaust": null,
             "out_throttle_brake": null,
             "out_underglow": {
@@ -371,11 +417,25 @@
         },
         {
             "out_num": 14,
-            "out_type": "strip",
+            "out_type": "rgb",
             "out_order": "RGB",
             "out_num_leds": 20,
-            "out_animation": "throttle_brake",
-            "out_roles": null,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "on",
+                "underglow": "off",
+                "exhaust": "off"
+            },
             "out_exhaust": null,
             "out_throttle_brake": {
                 "tb_type": "mid",
@@ -387,13 +447,27 @@
         },
         {
             "out_num": 15,
-            "out_type": "strip",
+            "out_type": "rgb",
             "out_order": "GRB",
             "out_num_leds": 2,
-            "out_animation": "exhaust",
-            "out_roles": null,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "off",
+                "exhaust": "off"
+            },
             "out_exhaust": {
-                "flame_palette": "default"
+                "exhaust_palette": "default"
             },
             "out_throttle_brake": null,
             "out_underglow": null,
@@ -401,13 +475,27 @@
         },
         {
             "out_num": 16,
-            "out_type": "strip",
+            "out_type": "rgb",
             "out_order": "GRB",
             "out_num_leds": 2,
-            "out_animation": "exhaust",
-            "out_roles": null,
+            "out_roles": {
+                "leftTurn": "off",
+                "rightTurn": "off",
+                "brake": "off",
+                "tail": "off",
+                "head": "off",
+                "reverse": "off",
+                "hazard": "off",
+                "running": "off",
+                "aux1": "off",
+                "aux2": "off",
+                "emergency": "off",
+                "throttle_brake": "off",
+                "underglow": "off",
+                "exhaust": "off"
+            },
             "out_exhaust": {
-                "flame_palette": "default"
+                "exhaust_palette": "default"
             },
             "out_throttle_brake": null,
             "out_underglow": null,

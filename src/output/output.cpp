@@ -3,10 +3,13 @@
 CRGB led_strips[MAX_CHANNELS][NUM_STRIP_LEDS];
 
 // Private functions
-
 void clearStrip(int channel){
+    fillStrip(channel, CRGB::Black);
+}
+
+void fillStrip(int channel, CRGB color){
     for(int i = 0; i < NUM_STRIP_LEDS; i++){
-        led_strips[channel][i] = CRGB::Black;
+        setLedColor(channel, i, color);
     }
 }
 
@@ -50,7 +53,7 @@ void SetupOutput(Config cfg){
     for (int i = 0; i < MAX_CHANNELS; i++) {
         if (cfg.outputConfig.channelConfigs[i].type == SINGLE_LED){
             pinMode(cfg.outputConfig.channelConfigs[i].pin, OUTPUT);
-        }else if (cfg.outputConfig.channelConfigs[i].type == LED_STRIP){
+        }else if (cfg.outputConfig.channelConfigs[i].type == RGB_LED){
             EOrder order = cfg.outputConfig.channelConfigs[i].colorOrder;
 
             if(cfg.outputConfig.channelConfigs[i].pin == OUTPUT_PIN_1){
@@ -101,48 +104,40 @@ void SetupOutput(Config cfg){
 
 void ShowState(State* state){
     for (int i = 0; i < MAX_CHANNELS; i++) {
-        if(!state->inputState.enabled){
-            switch(state->config.outputConfig.channelConfigs[i].type){
-                case SINGLE_LED:
-                    analogWrite(state->config.outputConfig.channelConfigs[i].pin, 0);
-                    break;
-                case LED_STRIP:
-                    clearStrip(i);
-                    break;
-                default:
-                    //Serial.println("Invalid output type");
-                    break;
-            }
-            continue;
-        }
-
-        switch(state->config.outputConfig.channelConfigs[i].type){
-            case SINGLE_LED:
-                showRole(state, i);
-                break;
-            case LED_STRIP:
-                switch(state->config.outputConfig.channelConfigs[i].stripAnimation){
-                    case UNDERGLOW:
-                        showUnderglow(state, i);
-                        break;
-                    case THROTTLE_BRAKE:
-                        showThrottleBrakeLight(state, i);
-                        break;
-                    case EXHAUST:
-                        showExhaustFlame(state, i);
-                        break;
-                    case EMERGENCY:
-                        showEmergencyLights(state, i);
-                        break;
-                    default:
-                        //Serial.println("Invalid strip animation");
-                        break;
-                }
-                break;
-            default:
-                //Serial.println("Invalid output type");
-                break;
-        }
+        showRole(state, i);
     }
     FastLED.show();
+}
+
+void showRole(State* state, int channel){
+    // Check if roles apply in order of priority and apply the highest priority one that does
+    if(checkHazardRoleApplys(state, channel)){
+        return showHazardLight(state, channel);
+    }else if(checkBrakeRoleApplys(state, channel)){
+        return showBrakeLight(state, channel);
+    }else if(checkEmergencyRoleApplys(state, channel)){
+        return showEmergencyLight(state, channel);
+    }else if(checkUnderglowRoleApplys(state, channel)){
+        return showUnderglow(state, channel);
+    }else if(checkLeftTurnRoleApplys(state, channel)){
+        return showLeftTurnSignal(state, channel);
+    }else if(checkRightTurnRoleApplys(state, channel)){
+        return showRightTurnSignal(state, channel);
+    }else if(checkHeadLightRoleApplys(state, channel)){
+        return showHeadLight(state, channel);
+    }else if(checkTailLightRoleApplys(state, channel)){
+        return showTailLight(state, channel);
+    }else if(checkReverseLightRoleApplys(state, channel)){
+        return showReverseLight(state, channel);
+    }else if(checkRunningLightRoleApplys(state, channel)){
+        return showRunningLight(state, channel);
+    }else if(checkAux1RoleApplys(state, channel)){
+        return showAux1Light(state, channel);
+    }else if(checkAux2RoleApplys(state, channel)){
+        return showAux2Light(state, channel);
+    }else if(checkExhaustRoleApplys(state, channel)){
+        return showExhaust(state, channel);
+    }else if(checkThrottleBrakeLightRoleApplys(state, channel)){
+        return showThrottleBrakeLight(state, channel);
+    }
 }

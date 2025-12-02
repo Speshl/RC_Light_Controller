@@ -1,6 +1,16 @@
 #include "output.h"
 
-void showEmergencyLightsSolid(State* state, int channel){
+bool checkEmergencyRoleApplys(State* state, int channel){
+    OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
+    LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
+
+    if(channelCfg.roles.emergency && levelCfg.roles.emergency){
+        return true;
+    }
+    return false;
+}
+
+void showEmergencyLightSolid(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
@@ -14,7 +24,7 @@ void showEmergencyLightsSolid(State* state, int channel){
     }
 }
 
-void showEmergencyLightsWrap(State* state, int channel){ //Split
+void showEmergencyLightWrap(State* state, int channel){ //Split
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
@@ -40,22 +50,75 @@ void showEmergencyLightsWrap(State* state, int channel){ //Split
     }
 }
 
-void showEmergencyLights(State* state, int channel){
+void showRGBEmergencyLight(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(!state->inputState.enabled || !levelCfg.animations.emergencyLights){
+    if(!state->inputState.enabled){
+        clearStrip(channel);
+        return;
+    }
+
+    if(!checkEmergencyRoleApplys(state, channel)){
         clearStrip(channel);
         return;
     }
 
     switch(state->config.outputConfig.channelConfigs[channel].emergencyConfig.type){
         case EMERGENCY_WRAP:
-            showEmergencyLightsWrap(state, channel);
+            showEmergencyLightWrap(state, channel);
             break;
         case EMERGENCY_SOLID:
         default:
-            showEmergencyLightsSolid(state, channel);
+            showEmergencyLightSolid(state, channel);
+            break;
+    }
+}
+
+void showSingleEmergencyLights(State* state, int channel){
+    OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
+    LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
+
+    if(!state->inputState.enabled){
+        analogWrite(channelCfg.pin, 0);
+        return;
+    }
+
+    if(!checkEmergencyRoleApplys(state, channel)){
+        analogWrite(channelCfg.pin, 0); //turn off if doesn't match
+        return;
+    }
+
+    bool onEven = false;
+    if(channelCfg.emergencyConfig.strobePos % 2 == 0){
+        onEven = true;
+    }
+
+    if(state->animationState.emergency.strobePos % 2 == 0 && onEven){
+        analogWrite(channelCfg.pin, 255); // on on even positions
+        return;
+    }else if(state->animationState.emergency.strobePos % 2 == 1 && !onEven){
+        analogWrite(channelCfg.pin, 255); // on on odd positions
+        return;
+    }
+
+    analogWrite(channelCfg.pin, 0);
+    return;
+}
+
+void showEmergencyLight(State* state, int channel){
+    OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
+    LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
+
+    switch(channelCfg.type){
+        case SINGLE_LED:
+            showSingleEmergencyLights(state, channel);
+            break;
+        case RGB_LED:
+            showRGBEmergencyLight(state, channel);
+            break;
+        default:
+            //Serial.println("Invalid output type");
             break;
     }
 }

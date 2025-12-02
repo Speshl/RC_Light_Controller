@@ -19,6 +19,17 @@ CRGB GetColorFromHexString(const String& hexString) {
   return CRGB(r, g, b);
 }
 
+TurnSignalType GetTurnSignalTypeFromString(const std::string& value) {
+  std::string lowercaseValue = value;
+  std::transform(lowercaseValue.begin(), lowercaseValue.end(), lowercaseValue.begin(), ::tolower);
+  
+  if (lowercaseValue == "blink") {
+    return TurnSignalType_BLINK;
+  } else {
+    return TurnSignalType_BLINK; //default value
+  }
+}
+
 UnderGlowType GetUnderGlowTypeFromString(const std::string& value) {
   std::string lowercaseValue = value;
   std::transform(lowercaseValue.begin(), lowercaseValue.end(), lowercaseValue.begin(), ::tolower);
@@ -75,41 +86,24 @@ ExhaustPalette GetExhaustPaletteFromString(const std::string& value) {
   }
 }
 
-UnderGlowPalette GetUnderGlowPaletteFromString(const std::string& value) {
+Palette GetPaletteFromString(const std::string& value) {
   std::string lowercaseValue = value;
   std::transform(lowercaseValue.begin(), lowercaseValue.end(), lowercaseValue.begin(), ::tolower);
   
   if (lowercaseValue == "cloud") {
-    return UNDERGLOW_CLOUD;
+    return PALLETTE_CLOUD;
   } else if (lowercaseValue == "lava") {
-    return UNDERGLOW_LAVA;
+    return PALLETTE_LAVA;
   } else if (lowercaseValue == "ocean") {
-    return UNDERGLOW_OCEAN;
+    return PALLETTE_OCEAN;
   } else if (lowercaseValue == "forest") {
-    return UNDERGLOW_FOREST;
+    return PALLETTE_FOREST;
   } else if (lowercaseValue == "party") {
-    return UNDERGLOW_PARTY;
+    return PALLETTE_PARTY;
   } else if (lowercaseValue == "heat") {
-    return UNDERGLOW_HEAT;
+    return PALLETTE_HEAT;
   } else {
-    return UNDERGLOW_RAINBOW; //default value
-  }
-}
-
-StripAnimation GetStripAnimationFromString(const std::string& value) {
-  std::string lowercaseValue = value;
-  std::transform(lowercaseValue.begin(), lowercaseValue.end(), lowercaseValue.begin(), ::tolower);
-  
-  if (lowercaseValue == "underglow") {
-    return UNDERGLOW;
-  } else if (lowercaseValue == "throttle_brake") {
-    return THROTTLE_BRAKE;
-  } else if (lowercaseValue == "exhaust") {
-    return EXHAUST;
-  } else if (lowercaseValue == "emergency") {
-    return EMERGENCY;
-  } else {
-    return NONE; //default value
+    return PALLETTE_RAINBOW; //default value
   }
 }
 
@@ -133,7 +127,7 @@ EOrder GetColorOrderFromString(const std::string& value) {
 }
 
 
-Config parseConfig(JsonDocument doc){
+Config ParseConfig(JsonDocument doc){
   Config cfg = GetBaseConfig();
 
   parseInputConfig(&cfg, doc["input_config"]);
@@ -154,9 +148,6 @@ Config parseConfig(JsonDocument doc){
   return cfg;
 }
 
-/*
-{signal_type: "CRSF", steer_channel: "1", esc_channel: "2", trigger_channel: "10", level_channel: "11"}
-*/
 void parseInputConfig(Config *cfg, JsonVariant doc){
   cfg->inputConfig.type = doc["signal_type"] == "SBUS" ? SBUS : CRSF;
 
@@ -193,27 +184,7 @@ void parseInputConfig(Config *cfg, JsonVariant doc){
   }
 }
 
-/*
-{
-  "level_num": "3",
-  "level_leftTurn": "on",
-  "level_rightTurn": "on",
-  "level_brake": "on",
-  "level_tail": "on",
-  "level_head": "on",
-  "level_reverse": "on",
-  "level_hazard": "on",
-  "level_running": "on",
-  "level_aux1": "on",
-  "level_aux2": "on",
-  "level_strobe1": "on",
-  "level_strobe2": "on",
-  "level_underglow": "on",
-  "level_throttle_light": "on",
-  "level_exhaust": "on",
-  "level_emergency": "on",
-}
-*/
+
 void parseLevelConfig(Config *cfg, JsonVariant doc){
   int i = doc["level_num"];
   if(i < 1 || i > NUM_LEVELS){
@@ -232,39 +203,15 @@ void parseLevelConfig(Config *cfg, JsonVariant doc){
   cfg->levelConfigs[i].roles.running = GetBoolFromString(doc["level_running"]);
   cfg->levelConfigs[i].roles.aux1 = GetBoolFromString(doc["level_aux1"]);
   cfg->levelConfigs[i].roles.aux2 = GetBoolFromString(doc["level_aux2"]);
-  cfg->levelConfigs[i].roles.strobe1 = GetBoolFromString(doc["level_strobe1"]);
-  cfg->levelConfigs[i].roles.strobe2 = GetBoolFromString(doc["level_strobe2"]);
-  cfg->levelConfigs[i].animations.underglow = GetBoolFromString(doc["level_underglow"]);
-  cfg->levelConfigs[i].animations.throttleBrakeLight = GetBoolFromString(doc["level_throttle_light"]);
-  cfg->levelConfigs[i].animations.exhaustFlame = GetBoolFromString(doc["level_exhaust"]);
-  cfg->levelConfigs[i].animations.emergencyLights = GetBoolFromString(doc["level_emergency"]);
-
+  cfg->levelConfigs[i].roles.underglow = GetBoolFromString(doc["level_underglow"]);
+  cfg->levelConfigs[i].roles.throttleBrake = GetBoolFromString(doc["level_throttle_light"]);
+  cfg->levelConfigs[i].roles.exhaust = GetBoolFromString(doc["level_exhaust"]);
+  cfg->levelConfigs[i].roles.emergency = GetBoolFromString(doc["level_emergency"]);
   return;
 }
 
-/*
-{
-  "leftTurn": "0",
-  "rightTurn": "0",
-  "brake": "0",
-  "tail": "0",
-  "head": "0",
-  "reverse": "0",
-  "hazard": "0",
-  "running": "0",
-  "aux1": "0",
-  "aux2": "0",
-  "strobe1": "0",
-  "strobe2": "0"
-}
-*/
-
 void parseRoleConfig(Config *cfg, JsonVariant doc, int i){
   if (i < 0 || i >= MAX_CHANNELS) {
-    return;
-  }
-
-  if(cfg->outputConfig.channelConfigs[i].type != SINGLE_LED){
     return;
   }
 
@@ -278,46 +225,25 @@ void parseRoleConfig(Config *cfg, JsonVariant doc, int i){
   cfg->outputConfig.channelConfigs[i].roles.running = GetBoolFromString(doc["running"]);
   cfg->outputConfig.channelConfigs[i].roles.aux1 = GetBoolFromString(doc["aux1"]);
   cfg->outputConfig.channelConfigs[i].roles.aux2 = GetBoolFromString(doc["aux2"]);
-  cfg->outputConfig.channelConfigs[i].roles.strobe1 = GetBoolFromString(doc["strobe1"]);
-  cfg->outputConfig.channelConfigs[i].roles.strobe2 = GetBoolFromString(doc["strobe2"]);
+  cfg->outputConfig.channelConfigs[i].roles.underglow = GetBoolFromString(doc["underglow"]);
+  cfg->outputConfig.channelConfigs[i].roles.throttleBrake = GetBoolFromString(doc["throttle_brake"]);
+  cfg->outputConfig.channelConfigs[i].roles.exhaust = GetBoolFromString(doc["exhaust"]);
+  cfg->outputConfig.channelConfigs[i].roles.emergency = GetBoolFromString(doc["emergency"]);
 }
-
-/*
-{
-  "primary_color": "#FF0000",
-  "secondary_color": "#00FF00",
-  "ug_type": "cycle"
-}
-*/
 
 void parseUnderglowConfig(Config *cfg, JsonVariant doc, int i){
   if (i < 0 || i >= MAX_CHANNELS) {
     return;
   }
 
-  if(cfg->outputConfig.channelConfigs[i].type != LED_STRIP || cfg->outputConfig.channelConfigs[i].stripAnimation != UNDERGLOW){
-    return;
-  }
-
   cfg->outputConfig.channelConfigs[i].underglowConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
   cfg->outputConfig.channelConfigs[i].underglowConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
   cfg->outputConfig.channelConfigs[i].underglowConfig.type = GetUnderGlowTypeFromString(doc["ug_type"]);
-  cfg->outputConfig.channelConfigs[i].underglowConfig.palette = GetUnderGlowPaletteFromString(doc["ug_palette"]);
+  cfg->outputConfig.channelConfigs[i].underglowConfig.palette = GetPaletteFromString(doc["ug_palette"]);
 }
 
-/*
-{
-  "throttle_color": "#FF0000",
-  "brake_color": "#00FF00",
-  "tb_type": "top"
-}
-*/
 void parseThrottleBrakeConfig(Config *cfg, JsonVariant doc, int i){
   if (i < 0 || i >= MAX_CHANNELS) {
-    return;
-  }
-
-  if(cfg->outputConfig.channelConfigs[i].type != LED_STRIP || cfg->outputConfig.channelConfigs[i].stripAnimation != THROTTLE_BRAKE){
     return;
   }
 
@@ -326,20 +252,8 @@ void parseThrottleBrakeConfig(Config *cfg, JsonVariant doc, int i){
   cfg->outputConfig.channelConfigs[i].throttleBrakeConfig.type = GetThrottleBrakeTypeFromString(doc["tb_type"]);
 }
 
-/*
-{
-  "dim_threshold": "50",
-  "bright_threshold": "80",
-  "pop_threshold": "95",
-  "flame_palette": "blue"
-}
-*/
 void parseExhaustConfig(Config *cfg, JsonVariant doc, int i){
   if (i < 0 || i >= MAX_CHANNELS) {
-    return;
-  }
-
-  if(cfg->outputConfig.channelConfigs[i].type != LED_STRIP || cfg->outputConfig.channelConfigs[i].stripAnimation != EXHAUST){
     return;
   }
   
@@ -351,28 +265,23 @@ void parseEmergencyConfig(Config *cfg, JsonVariant doc, int i){
     return;
   }
 
-  if(cfg->outputConfig.channelConfigs[i].type != LED_STRIP || cfg->outputConfig.channelConfigs[i].stripAnimation != EMERGENCY){
-    return;
-  }
-
   cfg->outputConfig.channelConfigs[i].emergencyConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
   cfg->outputConfig.channelConfigs[i].emergencyConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
   cfg->outputConfig.channelConfigs[i].emergencyConfig.type = GetEmergencyTypeFromString(doc["em_type"]);
+  cfg->outputConfig.channelConfigs[i].emergencyConfig.strobePos = doc["strobe_pos"];
 }
 
-/*
-{
-  "out_num": "16",
-  "out_type": "single",
-  "out_order": "RGB",
-  "out_num_leds": "2",
-  "out_animation": "0",
-  "out_roles": null,
-  "out_exhaust": null,
-  "out_throttle_brake": null,
-  "out_underglow": null
+void parseTurnSignalConfig(Config *cfg, JsonVariant doc, int i){
+  if (i < 0 || i >= MAX_CHANNELS) {
+    return;
+  }
+
+  cfg->outputConfig.channelConfigs[i].turnSignalConfig.type = GetTurnSignalTypeFromString(doc["turn_type"]);
+  cfg->outputConfig.channelConfigs[i].turnSignalConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
+  cfg->outputConfig.channelConfigs[i].turnSignalConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
+  cfg->outputConfig.channelConfigs[i].turnSignalConfig.palette = GetPaletteFromString(doc["turn_palette"]);
 }
-*/
+
 void parseOutConfig(Config *cfg, JsonVariant doc, bool web){
   int i = doc["out_num"];
   if (i < 1 || i > MAX_CHANNELS) {
@@ -383,9 +292,8 @@ void parseOutConfig(Config *cfg, JsonVariant doc, bool web){
 
   //Serial.println("Parsing out config for channel " + String(i+1));
       
-  cfg->outputConfig.channelConfigs[i].type = doc["out_type"] == "single" ? SINGLE_LED : LED_STRIP;
+  cfg->outputConfig.channelConfigs[i].type = doc["out_type"] == "single" ? SINGLE_LED : RGB_LED;
   cfg->outputConfig.channelConfigs[i].colorOrder = GetColorOrderFromString(doc["out_order"]);
-  cfg->outputConfig.channelConfigs[i].stripAnimation = GetStripAnimationFromString(doc["out_animation"]);
   
   int numLeds = doc["out_num_leds"];
   if(numLeds < 0 || numLeds >= NUM_STRIP_LEDS){
