@@ -4,7 +4,7 @@ bool checkHeadLightRoleApplys(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(channelCfg.roles.head && levelCfg.roles.head){
+    if(channelCfg.headConfig.enabled && levelCfg.roles.head){
         return true;
     }
     return false;
@@ -33,19 +33,17 @@ void showRGBHeadLight(State* state, int channel){
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
     if(!state->inputState.enabled){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.headConfig.firstLed, channelCfg.headConfig.numLeds);
         return;
     }
 
     if(!checkHeadLightRoleApplys(state, channel)){
-        clearStrip(channel); //turn off if doesn't match
+        clearSection(channel, channelCfg.headConfig.firstLed, channelCfg.headConfig.numLeds); //turn off if doesn't match
         return;
     }
 
     CRGB color = reorderColor(CRGB::White, channelCfg.colorOrder); // Make color configurable
-    for(int i=0;i<channelCfg.stripLedCount;i++){
-        setLedColor(channel, i, color);
-    }
+    setLedsColor(channel, channelCfg.headConfig.firstLed, channelCfg.headConfig.numLeds, color);
     return;
 }
 

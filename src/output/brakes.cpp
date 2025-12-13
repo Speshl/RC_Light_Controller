@@ -4,7 +4,7 @@ bool checkBrakeRoleApplys(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(channelCfg.roles.brake && levelCfg.roles.brake && state->inputState.brakes){
+    if(channelCfg.brakeConfig.enabled && levelCfg.roles.brake && state->inputState.brakes){
         return true;
     }
     return false;
@@ -33,19 +33,17 @@ void showRGBBrake(State* state, int channel){
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
     if(!state->inputState.enabled){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.brakeConfig.firstLed, channelCfg.brakeConfig.numLeds);
         return;
     }
 
     if(!checkBrakeRoleApplys(state, channel)){
-        clearStrip(channel); //turn off if doesn't match
+        clearSection(channel, channelCfg.brakeConfig.firstLed, channelCfg.brakeConfig.numLeds); //turn off if doesn't match
         return;
     }
 
-    CRGB color = reorderColor(CRGB::Red, channelCfg.colorOrder); // Make color configurable
-    for(int i=0;i<channelCfg.stripLedCount;i++){
-        setLedColor(channel, i, color);
-    }
+    CRGB color = reorderColor(channelCfg.brakeConfig.primaryColor, channelCfg.colorOrder); // Make color configurable
+    setLedsColor(channel, channelCfg.brakeConfig.firstLed, channelCfg.brakeConfig.numLeds, color);
     return;
 }
 

@@ -4,7 +4,7 @@ bool checkAux1RoleApplys(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(channelCfg.roles.aux1 && levelCfg.roles.aux1){
+    if(channelCfg.aux1Config.enabled && levelCfg.roles.aux1){
         return true;
     }
     return false;
@@ -19,7 +19,7 @@ void showSingleAux1Light(State* state, int channel){
         return;
     }
 
-    if(checkAux1RoleApplys(state, channel)){
+    if(!checkAux1RoleApplys(state, channel)){
         analogWrite(channelCfg.pin, 0); //turn off if doesn't match
         return;
     }
@@ -33,19 +33,17 @@ void showRGBAux1Light(State* state, int channel){
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
     if(!state->inputState.enabled){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.aux1Config.firstLed, channelCfg.aux1Config.numLeds);
         return;
     }
 
     if(!checkAux1RoleApplys(state, channel)){
-        clearStrip(channel); //turn off if doesn't match
+        clearSection(channel, channelCfg.aux1Config.firstLed, channelCfg.aux1Config.numLeds); //turn off if doesn't match
         return;
     }
 
     CRGB color = reorderColor(CRGB::White, channelCfg.colorOrder); // Make color configurable
-    for(int i=0;i<channelCfg.stripLedCount;i++){
-        setLedColor(channel, i, color);
-    }
+    setLedsColor(channel, channelCfg.aux1Config.firstLed, channelCfg.aux1Config.numLeds, color);
     return;
 }
 
@@ -64,5 +62,4 @@ void showAux1Light(State* state, int channel){
             //Serial.println("Invalid output type");
             break;
     }
-
 }

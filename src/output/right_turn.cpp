@@ -4,7 +4,7 @@ bool checkRightTurnRoleApplys(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(channelCfg.roles.rightTurn && levelCfg.roles.rightTurn && state->inputState.rightTurn){
+    if(channelCfg.rightTurnConfig.enabled && levelCfg.roles.rightTurn && state->inputState.rightTurn){
         return true;
     }
     return false;
@@ -37,22 +37,20 @@ void showRGBRightTurn(State* state, int channel){
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
     if(!state->inputState.enabled){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.rightTurnConfig.firstLed, channelCfg.rightTurnConfig.numLeds);
         return;
     }
 
     if(!checkRightTurnRoleApplys(state, channel)){
-        clearStrip(channel); //turn off if doesn't match
+        clearSection(channel, channelCfg.rightTurnConfig.firstLed, channelCfg.rightTurnConfig.numLeds);
         return;
     }
 
     if(state->animationState.roleStates.rightTurn.blinkOn){
-        CRGB color = reorderColor(channelCfg.turnSignalConfig.primaryColor, channelCfg.colorOrder); // Make color configurable
-        for(int i=0;i<channelCfg.stripLedCount;i++){
-            setLedColor(channel, i, color);
-        }
+        CRGB color = reorderColor(channelCfg.rightTurnConfig.primaryColor, channelCfg.colorOrder); // Make color configurable
+        setLedsColor(channel, channelCfg.rightTurnConfig.firstLed, channelCfg.rightTurnConfig.numLeds, color);
     }else{
-        clearStrip(channelCfg.pin);
+        clearSection(channel, channelCfg.rightTurnConfig.firstLed, channelCfg.rightTurnConfig.numLeds);
     }
     return;
 }

@@ -236,7 +236,7 @@ bool checkExhaustRoleApplys(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(channelCfg.roles.exhaust && levelCfg.roles.exhaust){
+    if(channelCfg.exhaustConfig.enabled && levelCfg.roles.exhaust){
         return true;
     }
     return false;
@@ -247,17 +247,17 @@ void showRGBExhaust(State* state, int channel){
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
     if(!state->inputState.enabled){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.exhaustConfig.firstLed, channelCfg.exhaustConfig.numLeds);
         return;
     }
     
     if(!checkExhaustRoleApplys(state, channel)){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.exhaustConfig.firstLed, channelCfg.exhaustConfig.numLeds);
         return;
     }
 
     if (state->animationState.flame.intensity == 0 || state->animationState.flame.type == NO_FLAME){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.exhaustConfig.firstLed, channelCfg.exhaustConfig.numLeds);
         return;
     }
 
@@ -265,9 +265,7 @@ void showRGBExhaust(State* state, int channel){
     CRGBPalette16 flamePalette = getExhaustPalette(channelCfg.exhaustConfig.palette, state->animationState.flame.type);
     CRGB flameColor = ColorFromPalette(flamePalette, mappedIntensity);
     flameColor = reorderColor(flameColor, channelCfg.colorOrder);
-    for(int i=0; i<NUM_STRIP_LEDS; i++){
-        setLedColor(channel, i, flameColor);
-    }
+    setLedsColor(channel, channelCfg.exhaustConfig.firstLed, channelCfg.exhaustConfig.numLeds, flameColor);
 }
 
 void showExhaust(State* state, int channel){

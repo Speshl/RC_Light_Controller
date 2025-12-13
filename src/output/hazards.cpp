@@ -4,7 +4,7 @@ bool checkHazardRoleApplys(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(channelCfg.roles.hazard && levelCfg.roles.hazard && state->inputState.hazards){
+    if(channelCfg.hazardConfig.enabled && levelCfg.roles.hazard && state->inputState.hazards){
         return true;
     }
     return false;
@@ -36,23 +36,22 @@ void showRGBHazard(State* state, int channel){
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
     if(!state->inputState.enabled){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.hazardConfig.firstLed, channelCfg.hazardConfig.numLeds);
         return;
     }
 
     if(!checkHazardRoleApplys(state, channel)){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.hazardConfig.firstLed, channelCfg.hazardConfig.numLeds);
         return;
     }
 
     if(state->animationState.roleStates.hazards.blinkOn){
         CRGB color = reorderColor(CRGB::Gold, channelCfg.colorOrder);
-        for(int i=0;i<channelCfg.stripLedCount;i++){
-            setLedColor(channel, i, color);
-        }
+        setLedsColor(channel, channelCfg.hazardConfig.firstLed, channelCfg.hazardConfig.numLeds, color);
+    }else{
+        clearSection(channel, channelCfg.hazardConfig.firstLed, channelCfg.hazardConfig.numLeds);
     }
-    clearStrip(channelCfg.pin);
-    return; // Hazards handled, exit function
+    return;
 }
 
 void showHazardLight(State* state, int channel){

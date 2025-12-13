@@ -91,19 +91,19 @@ Palette GetPaletteFromString(const std::string& value) {
   std::transform(lowercaseValue.begin(), lowercaseValue.end(), lowercaseValue.begin(), ::tolower);
   
   if (lowercaseValue == "cloud") {
-    return PALLETTE_CLOUD;
+    return PALETTE_CLOUD;
   } else if (lowercaseValue == "lava") {
-    return PALLETTE_LAVA;
+    return PALETTE_LAVA;
   } else if (lowercaseValue == "ocean") {
-    return PALLETTE_OCEAN;
+    return PALETTE_OCEAN;
   } else if (lowercaseValue == "forest") {
-    return PALLETTE_FOREST;
+    return PALETTE_FOREST;
   } else if (lowercaseValue == "party") {
-    return PALLETTE_PARTY;
+    return PALETTE_PARTY;
   } else if (lowercaseValue == "heat") {
-    return PALLETTE_HEAT;
+    return PALETTE_HEAT;
   } else {
-    return PALLETTE_RAINBOW; //default value
+    return PALETTE_RAINBOW; //default value
   }
 }
 
@@ -210,36 +210,145 @@ void parseLevelConfig(Config *cfg, JsonVariant doc){
   return;
 }
 
-void parseRoleConfig(Config *cfg, JsonVariant doc, int i){
+void parseLeftTurnConfig(Config *cfg, JsonVariant doc, int i){
   if (i < 0 || i >= MAX_CHANNELS) {
     return;
   }
 
-  cfg->outputConfig.channelConfigs[i].roles.leftTurn = GetBoolFromString(doc["leftTurn"]);
-  cfg->outputConfig.channelConfigs[i].roles.rightTurn = GetBoolFromString(doc["rightTurn"]);
-  cfg->outputConfig.channelConfigs[i].roles.brake = GetBoolFromString(doc["brake"]);
-  cfg->outputConfig.channelConfigs[i].roles.tail = GetBoolFromString(doc["tail"]);
-  cfg->outputConfig.channelConfigs[i].roles.head = GetBoolFromString(doc["head"]);
-  cfg->outputConfig.channelConfigs[i].roles.reverse = GetBoolFromString(doc["reverse"]);
-  cfg->outputConfig.channelConfigs[i].roles.hazard = GetBoolFromString(doc["hazard"]);
-  cfg->outputConfig.channelConfigs[i].roles.running = GetBoolFromString(doc["running"]);
-  cfg->outputConfig.channelConfigs[i].roles.aux1 = GetBoolFromString(doc["aux1"]);
-  cfg->outputConfig.channelConfigs[i].roles.aux2 = GetBoolFromString(doc["aux2"]);
-  cfg->outputConfig.channelConfigs[i].roles.underglow = GetBoolFromString(doc["underglow"]);
-  cfg->outputConfig.channelConfigs[i].roles.throttleBrake = GetBoolFromString(doc["throttle_brake"]);
-  cfg->outputConfig.channelConfigs[i].roles.exhaust = GetBoolFromString(doc["exhaust"]);
-  cfg->outputConfig.channelConfigs[i].roles.emergency = GetBoolFromString(doc["emergency"]);
+  cfg->outputConfig.channelConfigs[i].leftTurnConfig.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].leftTurnConfig.type = GetTurnSignalTypeFromString(doc["turn_type"]);
+  cfg->outputConfig.channelConfigs[i].leftTurnConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
+  cfg->outputConfig.channelConfigs[i].leftTurnConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
+  cfg->outputConfig.channelConfigs[i].leftTurnConfig.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].leftTurnConfig.numLeds = doc["num_leds"];
 }
 
-void parseUnderglowConfig(Config *cfg, JsonVariant doc, int i){
+void parseRightTurnConfig(Config *cfg, JsonVariant doc, int i){
   if (i < 0 || i >= MAX_CHANNELS) {
     return;
   }
 
-  cfg->outputConfig.channelConfigs[i].underglowConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
-  cfg->outputConfig.channelConfigs[i].underglowConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
-  cfg->outputConfig.channelConfigs[i].underglowConfig.type = GetUnderGlowTypeFromString(doc["ug_type"]);
-  cfg->outputConfig.channelConfigs[i].underglowConfig.palette = GetPaletteFromString(doc["ug_palette"]);
+  cfg->outputConfig.channelConfigs[i].rightTurnConfig.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].rightTurnConfig.type = TurnSignalType_BLINK; //fixed for now
+  cfg->outputConfig.channelConfigs[i].rightTurnConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
+  cfg->outputConfig.channelConfigs[i].rightTurnConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
+  cfg->outputConfig.channelConfigs[i].rightTurnConfig.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].rightTurnConfig.numLeds = doc["num_leds"];
+}
+
+void parseBrakeConfig(Config *cfg, JsonVariant doc, int i){
+  if (i < 0 || i >= MAX_CHANNELS) {
+    return;
+  }
+
+  cfg->outputConfig.channelConfigs[i].brakeConfig.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].brakeConfig.type = BRAKE_SOLID; //fixed for now
+  cfg->outputConfig.channelConfigs[i].brakeConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
+  cfg->outputConfig.channelConfigs[i].brakeConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
+  cfg->outputConfig.channelConfigs[i].brakeConfig.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].brakeConfig.numLeds = doc["num_leds"];
+}
+
+void parseTailConfig(Config *cfg, JsonVariant doc, int i){
+  if (i < 0 || i >= MAX_CHANNELS) {
+    return;
+  }
+
+  cfg->outputConfig.channelConfigs[i].tailConfig.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].tailConfig.type = TAIL_SOLID;
+  cfg->outputConfig.channelConfigs[i].tailConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
+  cfg->outputConfig.channelConfigs[i].tailConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
+  cfg->outputConfig.channelConfigs[i].tailConfig.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].tailConfig.numLeds = doc["num_leds"];
+}
+
+void parseHeadConfig(Config *cfg, JsonVariant doc, int i){
+  if (i < 0 || i >= MAX_CHANNELS) {
+    return;
+  }
+
+  cfg->outputConfig.channelConfigs[i].headConfig.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].headConfig.type = HEAD_SOLID;
+  cfg->outputConfig.channelConfigs[i].headConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
+  cfg->outputConfig.channelConfigs[i].headConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
+  cfg->outputConfig.channelConfigs[i].headConfig.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].headConfig.numLeds = doc["num_leds"];
+}
+
+void parseReverseConfig(Config *cfg, JsonVariant doc, int i){
+  if (i < 0 || i >= MAX_CHANNELS) {
+    return;
+  }
+
+  cfg->outputConfig.channelConfigs[i].reverseConfig.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].reverseConfig.type = REVERSE_SOLID;
+  cfg->outputConfig.channelConfigs[i].reverseConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
+  cfg->outputConfig.channelConfigs[i].reverseConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
+  cfg->outputConfig.channelConfigs[i].reverseConfig.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].reverseConfig.numLeds = doc["num_leds"];
+}
+
+void parseHazardConfig(Config *cfg, JsonVariant doc, int i){
+  if (i < 0 || i >= MAX_CHANNELS) {
+    return;
+  }
+
+  cfg->outputConfig.channelConfigs[i].hazardConfig.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].hazardConfig.type = HAZARD_FLASH; //fixed for now
+  cfg->outputConfig.channelConfigs[i].hazardConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
+  cfg->outputConfig.channelConfigs[i].hazardConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
+  cfg->outputConfig.channelConfigs[i].hazardConfig.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].hazardConfig.numLeds = doc["num_leds"];
+}
+
+void parseRunningConfig(Config *cfg, JsonVariant doc, int i){
+  if (i < 0 || i >= MAX_CHANNELS) {
+    return;
+  }
+
+  cfg->outputConfig.channelConfigs[i].runningConfig.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].runningConfig.type = RUNNING_SOLID;
+  cfg->outputConfig.channelConfigs[i].runningConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
+  cfg->outputConfig.channelConfigs[i].runningConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
+  cfg->outputConfig.channelConfigs[i].runningConfig.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].runningConfig.numLeds = doc["num_leds"];
+}
+
+void parseAux1Config(Config *cfg, JsonVariant doc, int i){
+  if (i < 0 || i >= MAX_CHANNELS) {
+    return;
+  }
+
+  cfg->outputConfig.channelConfigs[i].aux1Config.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].aux1Config.type = AUX_SOLID;
+  cfg->outputConfig.channelConfigs[i].aux1Config.primaryColor = GetColorFromHexString(doc["primary_color"]);
+  cfg->outputConfig.channelConfigs[i].aux1Config.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
+  cfg->outputConfig.channelConfigs[i].aux1Config.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].aux1Config.numLeds = doc["num_leds"];
+}
+
+void parseAux2Config(Config *cfg, JsonVariant doc, int i){
+  if (i < 0 || i >= MAX_CHANNELS) {
+    return;
+  }
+
+  cfg->outputConfig.channelConfigs[i].aux2Config.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].aux2Config.type = AUX_SOLID;
+  cfg->outputConfig.channelConfigs[i].aux2Config.primaryColor = GetColorFromHexString(doc["primary_color"]);
+  cfg->outputConfig.channelConfigs[i].aux2Config.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
+  cfg->outputConfig.channelConfigs[i].aux2Config.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].aux2Config.numLeds = doc["num_leds"];
+}
+
+void parseExhaustConfig(Config *cfg, JsonVariant doc, int i){
+  if (i < 0 || i >= MAX_CHANNELS) {
+    return;
+  }
+  cfg->outputConfig.channelConfigs[i].exhaustConfig.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].exhaustConfig.type = EXHAUST_FLAME; //fixed for now
+  cfg->outputConfig.channelConfigs[i].exhaustConfig.palette = GetExhaustPaletteFromString(doc["palette"]);
+  cfg->outputConfig.channelConfigs[i].exhaustConfig.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].exhaustConfig.numLeds = doc["num_leds"];
 }
 
 void parseThrottleBrakeConfig(Config *cfg, JsonVariant doc, int i){
@@ -247,17 +356,26 @@ void parseThrottleBrakeConfig(Config *cfg, JsonVariant doc, int i){
     return;
   }
 
+  cfg->outputConfig.channelConfigs[i].throttleBrakeConfig.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].throttleBrakeConfig.type = GetThrottleBrakeTypeFromString(doc["type"]);
   cfg->outputConfig.channelConfigs[i].throttleBrakeConfig.throttleColor = GetColorFromHexString(doc["throttle_color"]);
   cfg->outputConfig.channelConfigs[i].throttleBrakeConfig.brakeColor = GetColorFromHexString(doc["brake_color"]);
-  cfg->outputConfig.channelConfigs[i].throttleBrakeConfig.type = GetThrottleBrakeTypeFromString(doc["tb_type"]);
+  cfg->outputConfig.channelConfigs[i].throttleBrakeConfig.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].throttleBrakeConfig.numLeds = doc["num_leds"];
 }
 
-void parseExhaustConfig(Config *cfg, JsonVariant doc, int i){
+void parseUnderglowConfig(Config *cfg, JsonVariant doc, int i){
   if (i < 0 || i >= MAX_CHANNELS) {
     return;
   }
-  
-  cfg->outputConfig.channelConfigs[i].exhaustConfig.palette = GetExhaustPaletteFromString(doc["exhaust_palette"]);
+
+  cfg->outputConfig.channelConfigs[i].underglowConfig.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].underglowConfig.type = GetUnderGlowTypeFromString(doc["type"]);
+  cfg->outputConfig.channelConfigs[i].underglowConfig.palette = GetPaletteFromString(doc["palette"]);
+  cfg->outputConfig.channelConfigs[i].underglowConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
+  cfg->outputConfig.channelConfigs[i].underglowConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
+  cfg->outputConfig.channelConfigs[i].underglowConfig.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].underglowConfig.numLeds = doc["num_leds"];
 }
 
 void parseEmergencyConfig(Config *cfg, JsonVariant doc, int i){
@@ -265,25 +383,17 @@ void parseEmergencyConfig(Config *cfg, JsonVariant doc, int i){
     return;
   }
 
+  cfg->outputConfig.channelConfigs[i].emergencyConfig.enabled = GetBoolFromString(doc["enabled"]);
+  cfg->outputConfig.channelConfigs[i].emergencyConfig.type = GetEmergencyTypeFromString(doc["type"]);
   cfg->outputConfig.channelConfigs[i].emergencyConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
   cfg->outputConfig.channelConfigs[i].emergencyConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
-  cfg->outputConfig.channelConfigs[i].emergencyConfig.type = GetEmergencyTypeFromString(doc["em_type"]);
   cfg->outputConfig.channelConfigs[i].emergencyConfig.strobePos = doc["strobe_pos"];
-}
-
-void parseTurnSignalConfig(Config *cfg, JsonVariant doc, int i){
-  if (i < 0 || i >= MAX_CHANNELS) {
-    return;
-  }
-
-  cfg->outputConfig.channelConfigs[i].turnSignalConfig.type = GetTurnSignalTypeFromString(doc["turn_type"]);
-  cfg->outputConfig.channelConfigs[i].turnSignalConfig.primaryColor = GetColorFromHexString(doc["primary_color"]);
-  cfg->outputConfig.channelConfigs[i].turnSignalConfig.secondaryColor = GetColorFromHexString(doc["secondary_color"]);
-  cfg->outputConfig.channelConfigs[i].turnSignalConfig.palette = GetPaletteFromString(doc["turn_palette"]);
+  cfg->outputConfig.channelConfigs[i].emergencyConfig.firstLed = doc["first_led"];
+  cfg->outputConfig.channelConfigs[i].emergencyConfig.numLeds = doc["num_leds"];
 }
 
 void parseOutConfig(Config *cfg, JsonVariant doc, bool web){
-  int i = doc["out_num"];
+  int i = doc["idx"];
   if (i < 1 || i > MAX_CHANNELS) {
       return;
   }
@@ -292,10 +402,10 @@ void parseOutConfig(Config *cfg, JsonVariant doc, bool web){
 
   //Serial.println("Parsing out config for channel " + String(i+1));
       
-  cfg->outputConfig.channelConfigs[i].type = doc["out_type"] == "single" ? SINGLE_LED : RGB_LED;
-  cfg->outputConfig.channelConfigs[i].colorOrder = GetColorOrderFromString(doc["out_order"]);
+  cfg->outputConfig.channelConfigs[i].type = doc["type"] == "single" ? SINGLE_LED : RGB_LED;
+  cfg->outputConfig.channelConfigs[i].colorOrder = GetColorOrderFromString(doc["order"]);
   
-  int numLeds = doc["out_num_leds"];
+  int numLeds = doc["num_leds"];
   if(numLeds < 0 || numLeds >= NUM_STRIP_LEDS){
     numLeds = NUM_STRIP_LEDS;
   }
@@ -303,17 +413,25 @@ void parseOutConfig(Config *cfg, JsonVariant doc, bool web){
   
 
   if(web){
-    parseRoleConfig(cfg, doc, i);
-    parseUnderglowConfig(cfg, doc, i);
-    parseThrottleBrakeConfig(cfg, doc, i);
-    parseExhaustConfig(cfg, doc, i);
-    parseEmergencyConfig(cfg, doc, i);
+    // parseUnderglowConfig(cfg, doc, i);
+    // parseThrottleBrakeConfig(cfg, doc, i);
+    // parseExhaustConfig(cfg, doc, i);
+    // parseEmergencyConfig(cfg, doc, i);
   }else{
-    parseRoleConfig(cfg, doc["out_roles"], i);
-    parseUnderglowConfig(cfg, doc["out_underglow"], i);
-    parseThrottleBrakeConfig(cfg, doc["out_throttle_brake"], i);
-    parseExhaustConfig(cfg, doc["out_exhaust"], i);
-    parseEmergencyConfig(cfg, doc["out_emergency"], i);
+    parseLeftTurnConfig(cfg, doc["left_turn"], i);
+    parseRightTurnConfig(cfg, doc["right_turn"], i);
+    parseBrakeConfig(cfg, doc["brake"], i);
+    parseTailConfig(cfg, doc["tail"], i);
+    parseHeadConfig(cfg, doc["head"], i);
+    parseReverseConfig(cfg, doc["reverse"], i);
+    parseHazardConfig(cfg, doc["hazard"], i);
+    parseRunningConfig(cfg, doc["running"], i);
+    parseAux1Config(cfg, doc["aux1"], i);
+    parseAux2Config(cfg, doc["aux2"], i);
+    parseExhaustConfig(cfg, doc["exhaust"], i);
+    parseThrottleBrakeConfig(cfg, doc["throttle_brake"], i);
+    parseUnderglowConfig(cfg, doc["underglow"], i);
+    parseEmergencyConfig(cfg, doc["emergency"], i);
   }
 
   return;

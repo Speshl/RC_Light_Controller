@@ -9,8 +9,8 @@
 #define CONFIG_FILE_PATH "/config/config.json"
 #define FORCE_FILE_PATH "/config/forced.json"
 
-#define ENABLE_DEMO_MODE true
-#define TIME_TIL_DEMO 500
+#define ENABLE_DEMO_MODE false
+#define TIME_TIL_DEMO 10000
 
 //led strip configs
 #define COLOR_ORDER RGB
@@ -65,7 +65,7 @@ const byte pinNums[MAX_CHANNELS] = {
   OUTPUT_PIN_16
   }; //32,33,25,26,27,14,12,13,4,5,18,19
 
-#define NUM_STRIP_LEDS 100
+#define NUM_STRIP_LEDS 100 // MAX LEDs per output strip
 
 //INPUT CONFIG
 #define STEER_CHANNEL 1
@@ -271,21 +271,24 @@ enum UnderGlowType {
 };
 
 enum Palette {
-  PALLETTE_RAINBOW,
-  PALLETTE_CLOUD,
-  PALLETTE_LAVA,
-  PALLETTE_OCEAN,
-  PALLETTE_FOREST,
-  PALLETTE_PARTY,
-  PALLETTE_HEAT
+  PALETTE_RAINBOW,
+  PALETTE_CLOUD,
+  PALETTE_LAVA,
+  PALETTE_OCEAN,
+  PALETTE_FOREST,
+  PALETTE_PARTY,
+  PALETTE_HEAT
 };
 
 struct UnderglowConfig {
+  bool enabled;
   UnderGlowType type;
   CRGB primaryColor;
   CRGB secondaryColor;
   Palette palette;
   uint8_t speed;
+  int firstLed;
+  int numLeds;
 };
 
 enum ThrottleBrakeType {
@@ -295,9 +298,12 @@ enum ThrottleBrakeType {
 };
 
 struct ThrottleBrakeConfig {
+  bool enabled;
   ThrottleBrakeType type;
   CRGB throttleColor;
   CRGB brakeColor;
+  int firstLed;
+  int numLeds;
 };
 
 enum ExhaustPalette {
@@ -309,8 +315,16 @@ enum ExhaustPalette {
   RAINBOW_EXHAUST_PALETTE,
 };
 
+enum ExhaustType {
+  EXHAUST_FLAME,
+};
+
 struct ExhaustConfig {
+  bool enabled;
+  ExhaustType type;
   ExhaustPalette palette;
+  int firstLed;
+  int numLeds;
 };
 
 enum EmergencyType {
@@ -319,10 +333,13 @@ enum EmergencyType {
 };
 
 struct EmergencyConfig {
+  bool enabled;
   EmergencyType type;
   CRGB primaryColor;
   CRGB secondaryColor;
   int strobePos;
+  int firstLed;
+  int numLeds;
   //uint8_t speed;
 };
 
@@ -330,26 +347,134 @@ enum TurnSignalType {
   TurnSignalType_BLINK,
 };
 
-struct TurnSignalConfig {
+struct TurnConfig {
+  bool enabled;
   TurnSignalType type;
   CRGB primaryColor;
   CRGB secondaryColor;
-  Palette palette;
+  int firstLed;
+  int numLeds;
+};
+
+enum BrakeType {
+  BRAKE_SOLID,
+  BRAKE_FLASH,
+};
+
+struct BrakeConfig {
+  bool enabled;
+  BrakeType type;
+  CRGB primaryColor;
+  CRGB secondaryColor;
+  int firstLed;
+  int numLeds;
+};
+
+enum TailType {
+  TAIL_SOLID,
+  TAIL_FLASH,
+};
+
+struct TailConfig {
+  bool enabled;
+  TailType type;
+  CRGB primaryColor;
+  CRGB secondaryColor;
+  int firstLed;
+  int numLeds;
+};
+
+enum HeadType {
+  HEAD_SOLID,
+  HEAD_FLASH,
+};
+
+struct HeadConfig {
+  bool enabled;
+  HeadType type;
+  CRGB primaryColor;
+  CRGB secondaryColor;
+  int firstLed;
+  int numLeds;
+};
+
+enum ReverseType {
+  REVERSE_SOLID,
+  REVERSE_FLASH,
+};
+
+struct ReverseConfig {
+  bool enabled;
+  ReverseType type;
+  CRGB primaryColor;
+  CRGB secondaryColor;
+  int firstLed;
+  int numLeds;
+};
+
+enum HazardType {
+  HAZARD_SOLID,
+  HAZARD_FLASH,
+};
+
+struct HazardConfig {
+  bool enabled;
+  HazardType type;
+  CRGB primaryColor;
+  CRGB secondaryColor;
+  int firstLed;
+  int numLeds;
+};
+
+enum RunningType {
+  RUNNING_SOLID,
+  RUNNING_FLASH,
+};
+
+struct RunningConfig {
+  bool enabled;
+  RunningType type;
+  CRGB primaryColor;
+  CRGB secondaryColor;
+  int firstLed;
+  int numLeds;
+};
+
+enum AuxType {
+  AUX_SOLID,
+  AUX_FLASH,
+};
+
+struct AuxConfig {
+  bool enabled;
+  AuxType type;
+  CRGB primaryColor;
+  CRGB secondaryColor;
+  int firstLed;
+  int numLeds;
 };
 
 struct OutputChannelConfig {
   int pin;
   OutputType type;
-  // StripAnimation stripAnimation;
-  Roles roles;
   int stripLedCount;
   EOrder colorOrder;
 
-  UnderglowConfig underglowConfig;
-  ThrottleBrakeConfig throttleBrakeConfig;
+  TurnConfig leftTurnConfig;
+  TurnConfig rightTurnConfig;
+  BrakeConfig brakeConfig;
+  TailConfig tailConfig;
+  HeadConfig headConfig;
+  ReverseConfig reverseConfig;
+  HazardConfig hazardConfig;
+  RunningConfig runningConfig;
+  AuxConfig aux1Config;
+  AuxConfig aux2Config;
+
   ExhaustConfig exhaustConfig;
+  ThrottleBrakeConfig throttleBrakeConfig;
+  UnderglowConfig underglowConfig;
   EmergencyConfig emergencyConfig;
-  TurnSignalConfig turnSignalConfig;
 };
 
 struct OutputConfig {

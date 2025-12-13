@@ -4,7 +4,7 @@ bool checkRunningLightRoleApplys(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(channelCfg.roles.running && levelCfg.roles.running){
+    if(channelCfg.runningConfig.enabled && levelCfg.roles.running){
         return true;
     }
     return false;
@@ -33,19 +33,17 @@ void showRGBRunningLight(State* state, int channel){
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
     if(!state->inputState.enabled){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.runningConfig.firstLed, channelCfg.runningConfig.numLeds);
         return;
     }
 
     if(!checkRunningLightRoleApplys(state, channel)){
-        clearStrip(channel); //turn off if doesn't match
+        clearSection(channel, channelCfg.runningConfig.firstLed, channelCfg.runningConfig.numLeds); //turn off if doesn't match
         return;
     }
 
-    CRGB color = reorderColor(CRGB(127, 127, 127), channelCfg.colorOrder); // Make color configurable
-    for(int i=0;i<channelCfg.stripLedCount;i++){
-        setLedColor(channel, i, color);
-    }
+    CRGB color = reorderColor(channelCfg.runningConfig.primaryColor, channelCfg.colorOrder); // Make color configurable
+    setLedsColor(channel, channelCfg.runningConfig.firstLed, channelCfg.runningConfig.numLeds, color);
     return;
 }
 

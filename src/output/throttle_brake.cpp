@@ -4,7 +4,7 @@ bool checkThrottleBrakeLightRoleApplys(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(channelCfg.roles.throttleBrake && levelCfg.roles.throttleBrake){
+    if(channelCfg.throttleBrakeConfig.enabled && levelCfg.roles.throttleBrake){
         return true;
     }
     return false;
@@ -13,7 +13,7 @@ bool checkThrottleBrakeLightRoleApplys(State* state, int channel){
 void showThrottleBrakeLightTop(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
 
-    int valuePerLed = (INPUT_HIGH - INPUT_MID) / channelCfg.stripLedCount;
+    int valuePerLed = (INPUT_HIGH - INPUT_MID) / channelCfg.throttleBrakeConfig.numLeds;
     int absValue = abs(state->inputValues.esc - INPUT_MID);
     int numFullLeds = absValue / valuePerLed;
     int partialBrightness = absValue % valuePerLed;
@@ -23,8 +23,10 @@ void showThrottleBrakeLightTop(State* state, int channel){
         color = reorderColor(channelCfg.throttleBrakeConfig.brakeColor, channelCfg.colorOrder);
     }
 
-    for(int i=0; i<channelCfg.stripLedCount; i++){
-        int idx = (channelCfg.stripLedCount-1)-i;
+    int stopPos = channelCfg.throttleBrakeConfig.firstLed + channelCfg.throttleBrakeConfig.numLeds;
+
+    for(int i=channelCfg.throttleBrakeConfig.firstLed; i<stopPos; i++){
+        int idx = (stopPos-1)-i;
         if(i < numFullLeds){
             setLedColor(channel, idx, color);
         }else if(i == numFullLeds){
@@ -39,7 +41,7 @@ void showThrottleBrakeLightTop(State* state, int channel){
 void showThrottleBrakeLightBottom(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
 
-    int valuePerLed = (INPUT_HIGH - INPUT_MID) / channelCfg.stripLedCount;
+    int valuePerLed = (INPUT_HIGH - INPUT_MID) / channelCfg.throttleBrakeConfig.numLeds;
     int absValue = abs(state->inputValues.esc - INPUT_MID);
     int numFullLeds = absValue / valuePerLed;
     int partialBrightness = absValue % valuePerLed;
@@ -49,7 +51,9 @@ void showThrottleBrakeLightBottom(State* state, int channel){
         color = reorderColor(channelCfg.throttleBrakeConfig.brakeColor, channelCfg.colorOrder);
     }
 
-    for(int i=0; i<channelCfg.stripLedCount; i++){
+    int stopPos = channelCfg.throttleBrakeConfig.firstLed + channelCfg.throttleBrakeConfig.numLeds;
+
+    for(int i=channelCfg.throttleBrakeConfig.firstLed; i<stopPos; i++){
         if(i < numFullLeds){
             setLedColor(channel, i, color);
         }else if(i == numFullLeds){
@@ -64,7 +68,7 @@ void showThrottleBrakeLightBottom(State* state, int channel){
 void showThrottleBrakeLightMid(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
 
-    int valuePerLed = (INPUT_HIGH - INPUT_MID) / channelCfg.stripLedCount;
+    int valuePerLed = (INPUT_HIGH - INPUT_MID) / channelCfg.throttleBrakeConfig.numLeds;
     int absValue = abs(state->inputValues.esc - INPUT_MID);
     int numFullLeds = absValue / valuePerLed;
     int partialBrightness = absValue % valuePerLed;
@@ -74,9 +78,11 @@ void showThrottleBrakeLightMid(State* state, int channel){
         color = reorderColor(channelCfg.throttleBrakeConfig.brakeColor, channelCfg.colorOrder);
     }
 
-    for(int i=0; i<channelCfg.stripLedCount; i++){
-        int leftIdx = (channelCfg.stripLedCount/2)-i-1;
-        int rightIdx = (channelCfg.stripLedCount/2)+i;
+    int stopPos = channelCfg.throttleBrakeConfig.firstLed + channelCfg.throttleBrakeConfig.numLeds;
+
+    for(int i=channelCfg.throttleBrakeConfig.firstLed; i<stopPos; i++){
+        int leftIdx = (stopPos/2)-i-1;
+        int rightIdx = (stopPos/2)+i;
         if(i < numFullLeds){
             setLedColor(channel, leftIdx, color);
             setLedColor(channel, rightIdx, color);

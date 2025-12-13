@@ -4,7 +4,7 @@ bool checkUnderglowRoleApplys(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(channelCfg.roles.underglow && levelCfg.roles.underglow){
+    if(channelCfg.underglowConfig.enabled && levelCfg.roles.underglow){
         return true;
     }
     return false;
@@ -14,9 +14,8 @@ void showUnderglowSolid(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
 
     CRGB color = reorderColor(channelCfg.underglowConfig.primaryColor, channelCfg.colorOrder);
-    for(int i=0;i<channelCfg.stripLedCount;i++){
-        setLedColor(channel, i, color);
-    }
+    setLedsColor(channel, channelCfg.underglowConfig.firstLed, channelCfg.underglowConfig.numLeds, color);
+    return;
 }
 
 void showUnderglowBreathe(State* state, int channel){
@@ -33,11 +32,8 @@ void showUnderglowBreathe(State* state, int channel){
     CRGB dimmed = initialColor;
     dimmed.nscale8_video(gamma);
     CRGB color = reorderColor(dimmed, channelCfg.colorOrder);
-
-    //CRGB color = reorderColor(initialColor.nscale8_video(state->animationState.underglow.breatheBrightness), channelCfg.colorOrder);
-    for(int i=0;i<channelCfg.stripLedCount;i++){
-        setLedColor(channel, i, color);
-    }
+    setLedsColor(channel, channelCfg.underglowConfig.firstLed, channelCfg.underglowConfig.numLeds, color);
+    return;
 }
 
 void showUnderglowPalette(State* state, int channel){
@@ -45,25 +41,25 @@ void showUnderglowPalette(State* state, int channel){
 
     CRGBPalette16 palette;
     switch(channelCfg.underglowConfig.palette){
-        case UNDERGLOW_RAINBOW:
+        case PALETTE_RAINBOW:
             palette = RainbowColors_p;
             break;
-        case UNDERGLOW_CLOUD:
+        case PALETTE_CLOUD:
             palette = CloudColors_p;
             break;
-        case UNDERGLOW_LAVA:
+        case PALETTE_LAVA:
             palette = LavaColors_p;
             break;
-        case UNDERGLOW_OCEAN:
+        case PALETTE_OCEAN:
             palette = OceanColors_p;
             break;
-        case UNDERGLOW_FOREST:
+        case PALETTE_FOREST:
             palette = ForestColors_p;
             break;
-        case UNDERGLOW_PARTY:
+        case PALETTE_PARTY:
             palette = PartyColors_p;
             break;
-        case UNDERGLOW_HEAT:
+        case PALETTE_HEAT:
             palette = HeatColors_p;
             break;
         default:
@@ -77,9 +73,8 @@ void showUnderglowPalette(State* state, int channel){
     // }
 
     CRGB color = reorderColor(ColorFromPalette(palette, state->animationState.underglow.palettePos / speed, 255, LINEARBLEND), channelCfg.colorOrder);
-    for(int i=0;i<channelCfg.stripLedCount;i++){
-        setLedColor(channel, i, color);
-    }
+    setLedsColor(channel, channelCfg.underglowConfig.firstLed, channelCfg.underglowConfig.numLeds, color);
+    return;
 }
 
 void showRGBUnderglow(State* state, int channel){
@@ -87,12 +82,12 @@ void showRGBUnderglow(State* state, int channel){
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
     if(!state->inputState.enabled){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.underglowConfig.firstLed, channelCfg.underglowConfig.numLeds);
         return;
     }
 
     if(!checkUnderglowRoleApplys(state, channel)){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.underglowConfig.firstLed, channelCfg.underglowConfig.numLeds);
         return;
     }
 

@@ -77,10 +77,10 @@ void updatePopFlame(FlameState* flame){
 
 void calculateExhaustFlameAnimation(State* state) {
     if(state->inputValues.esc > state->animationState.flame.lastEscValue){
-        //Serial.print("ESC Value: ");
-        //Serial.print(state->inputValues.esc);
-        //Serial.print(" > Last ESC Value: ");
-        //Serial.println(state->animationState.lastEscValue);
+        // Serial.print("ESC Value: ");
+        // Serial.print(state->inputValues.esc);
+        // Serial.print(" > Last ESC Value: ");
+        // Serial.println(state->animationState.flame.lastEscValue);
         state->animationState.flame.lastType = state->animationState.flame.type;
         state->animationState.flame.type = NO_FLAME;
         //Serial.println("No flame on up");

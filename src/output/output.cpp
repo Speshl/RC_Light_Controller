@@ -1,10 +1,29 @@
 #include "output.h"
 
 CRGB led_strips[MAX_CHANNELS][NUM_STRIP_LEDS];
-
 // Private functions
+
+void clear(State* state, int channel){
+    OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
+    switch(channelCfg.type){
+        case SINGLE_LED:
+            analogWrite(channelCfg.pin, 0);
+            break;
+        case RGB_LED:
+            clearStrip(channel);
+            break;
+        default:
+            //Serial.println("Invalid output type");
+            break;
+    }
+}
+
 void clearStrip(int channel){
     fillStrip(channel, CRGB::Black);
+}
+
+void clearSection(int channel, int led, int numLeds){
+    setLedsColor(channel, led, numLeds, CRGB::Black);
 }
 
 void fillStrip(int channel, CRGB color){
@@ -15,6 +34,12 @@ void fillStrip(int channel, CRGB color){
 
 void setLedColor(int channel, int led, CRGB color){
     led_strips[channel][led] = color;
+}
+
+void setLedsColor(int channel, int led, int numLeds, CRGB color){
+    for(int i = led; i < led + numLeds; i++){
+        setLedColor(channel, i, color);
+    }
 }
 
 CRGB reorderColor(CRGB color, EOrder order){
@@ -110,34 +135,80 @@ void ShowState(State* state){
 }
 
 void showRole(State* state, int channel){
-    // Check if roles apply in order of priority and apply the highest priority one that does
+    bool roleFound = false;
+    // Check all roles that apply to channel
+    if(checkThrottleBrakeLightRoleApplys(state, channel)){
+        showThrottleBrakeLight(state, channel);
+        roleFound = true;
+    }
+    
+    if(checkExhaustRoleApplys(state, channel)){
+        showExhaust(state, channel);
+        roleFound = true;
+    }
+
+    if(checkAux2RoleApplys(state, channel)){
+        showAux2Light(state, channel);
+        roleFound = true;
+    }
+
+    if(checkAux1RoleApplys(state, channel)){
+        showAux1Light(state, channel);
+        roleFound = true;
+    }
+
+    if(checkRunningLightRoleApplys(state, channel)){
+        showRunningLight(state, channel);
+        roleFound = true;
+    }
+
+    if(checkTailLightRoleApplys(state, channel)){
+        showTailLight(state, channel);
+        roleFound = true;
+    }
+
+    if(checkHeadLightRoleApplys(state, channel)){
+        showHeadLight(state, channel);
+        roleFound = true;
+    }
+
+    if(checkRightTurnRoleApplys(state, channel)){
+        showRightTurnSignal(state, channel);
+        roleFound = true;
+    }
+
+    if(checkLeftTurnRoleApplys(state, channel)){
+        showLeftTurnSignal(state, channel);
+        roleFound = true;
+    }
+
+    if(checkUnderglowRoleApplys(state, channel)){
+        showUnderglow(state, channel);
+        roleFound = true;
+    }
+
+    if(checkEmergencyRoleApplys(state, channel)){
+        showEmergencyLight(state, channel);
+        roleFound = true;
+    }
+
+    if(checkReverseLightRoleApplys(state, channel)){
+        showReverseLight(state, channel);
+        roleFound = true;
+    }
+
+    if(checkBrakeRoleApplys(state, channel)){
+        showBrakeLight(state, channel);
+        roleFound = true;
+    }
+
     if(checkHazardRoleApplys(state, channel)){
-        return showHazardLight(state, channel);
-    }else if(checkBrakeRoleApplys(state, channel)){
-        return showBrakeLight(state, channel);
-    }else if(checkEmergencyRoleApplys(state, channel)){
-        return showEmergencyLight(state, channel);
-    }else if(checkUnderglowRoleApplys(state, channel)){
-        return showUnderglow(state, channel);
-    }else if(checkLeftTurnRoleApplys(state, channel)){
-        return showLeftTurnSignal(state, channel);
-    }else if(checkRightTurnRoleApplys(state, channel)){
-        return showRightTurnSignal(state, channel);
-    }else if(checkHeadLightRoleApplys(state, channel)){
-        return showHeadLight(state, channel);
-    }else if(checkTailLightRoleApplys(state, channel)){
-        return showTailLight(state, channel);
-    }else if(checkReverseLightRoleApplys(state, channel)){
-        return showReverseLight(state, channel);
-    }else if(checkRunningLightRoleApplys(state, channel)){
-        return showRunningLight(state, channel);
-    }else if(checkAux1RoleApplys(state, channel)){
-        return showAux1Light(state, channel);
-    }else if(checkAux2RoleApplys(state, channel)){
-        return showAux2Light(state, channel);
-    }else if(checkExhaustRoleApplys(state, channel)){
-        return showExhaust(state, channel);
-    }else if(checkThrottleBrakeLightRoleApplys(state, channel)){
-        return showThrottleBrakeLight(state, channel);
+        showHazardLight(state, channel);
+        roleFound = true;
+    }
+
+    // if no roles apply, clear the strip
+    if(!roleFound){
+        clear(state, channel);
     }
 }

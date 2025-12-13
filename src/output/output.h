@@ -10,8 +10,10 @@ void ShowState(State* state);
 void showRole(State* state, int channel);
 CRGB reorderColor(CRGB color, EOrder order);
 void clearStrip(int channel);
+void clearSection(int channel, int led, int numLeds);
 void fillStrip(int channel, CRGB color);
 void setLedColor(int channel, int led, CRGB color);
+void setLedsColor(int channel, int led, int numLeds, CRGB color);
 
 bool checkHazardRoleApplys(State* state, int channel);
 void showHazardLight(State* state, int channel);

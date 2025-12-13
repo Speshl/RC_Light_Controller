@@ -26,7 +26,7 @@ void calculateUnderglowBreatheAnimation(UnderglowState* glow) {
             break;
         case 1:// hold primary color
             glow->breatheHold += 1;
-            if(glow->breatheHold >= 127){
+            if(glow->breatheHold >= 8){
                 glow->breatheHold = 0;
                 glow->breatheState = 2;
             }
@@ -38,25 +38,39 @@ void calculateUnderglowBreatheAnimation(UnderglowState* glow) {
                 glow->breatheState = 3;
             }
             break;
-        case 3:// fade up secondary color
-            glow->breatheBrightness += 1;
-            if(glow->breatheBrightness >= 255){
-                glow->breatheBrightness = 255;
+        case 3:// hold after primary color
+            glow->breatheHold += 1;
+            if(glow->breatheHold >= 32){
                 glow->breatheHold = 0;
                 glow->breatheState = 4;
             }
             break;
-        case 4:// hold secondary color
-            glow->breatheHold += 1;
-            if(glow->breatheHold >= 127){
+        case 4:// fade up secondary color
+            glow->breatheBrightness += 1;
+            if(glow->breatheBrightness >= 255){
+                glow->breatheBrightness = 255;
                 glow->breatheHold = 0;
                 glow->breatheState = 5;
             }
             break;
-        case 5:// fade down secondary color
+        case 5:// hold secondary color
+            glow->breatheHold += 1;
+            if(glow->breatheHold >= 8){
+                glow->breatheHold = 0;
+                glow->breatheState = 6;
+            }
+            break;
+        case 6:// fade down secondary color
             glow->breatheBrightness -= 1;
             if(glow->breatheBrightness <= 0){
                 glow->breatheBrightness = 0;
+                glow->breatheState = 7;
+            }
+            break;
+        case 7:// hold after primary color
+            glow->breatheHold += 1;
+            if(glow->breatheHold >= 32){
+                glow->breatheHold = 0;
                 glow->breatheState = 0;
             }
             break;

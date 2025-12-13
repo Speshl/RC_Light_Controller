@@ -4,7 +4,7 @@ bool checkTailLightRoleApplys(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(channelCfg.roles.tail && levelCfg.roles.tail){
+    if(channelCfg.tailConfig.enabled && levelCfg.roles.tail){
         return true;
     }
     return false;
@@ -33,19 +33,17 @@ void showRGBTailLight(State* state, int channel){
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
     if(!state->inputState.enabled){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.tailConfig.firstLed, channelCfg.tailConfig.numLeds);
         return;
     }
 
     if(!checkTailLightRoleApplys(state, channel)){
-        clearStrip(channel); //turn off if doesn't match
+        clearSection(channel, channelCfg.tailConfig.firstLed, channelCfg.tailConfig.numLeds);
         return;
     }
 
-    CRGB color = reorderColor(CRGB(127, 0, 0), channelCfg.colorOrder); // Make color configurable
-    for(int i=0;i<channelCfg.stripLedCount;i++){
-        setLedColor(channel, i, color);
-    }
+    CRGB color = reorderColor(channelCfg.tailConfig.primaryColor, channelCfg.colorOrder);
+    setLedsColor(channel, channelCfg.tailConfig.firstLed, channelCfg.tailConfig.numLeds, color);
     return;
 }
 

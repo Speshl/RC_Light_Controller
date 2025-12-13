@@ -7,6 +7,8 @@
 #include "output/output.h"
 #include "animation/animation.h"
 
+unsigned long  lastMillis;
+
 State state;
 
 bool lightsPaused = false;
@@ -14,8 +16,8 @@ bool recentlyNegative = false;
 bool lastZero = false;
 bool inReverse = false;
 
-void setup();
-void loop();
+void taskSetup();
+void taskLoop();
 void SetupInitialStartState(State *state);
 void ApplyInputToState(State *state, InputValues input);
 bool UpdatePauseState(bool currentPauseState);
@@ -24,23 +26,47 @@ void ApplyDemoInput(State *state);
 void SetInitialInput(State *state);
 Config LoadConfig();
 
-int main(){
-    init();
-    setup();
-    while (1){
-        loop();
+void mainTask(void *pvParameters) {
+    taskSetup();
+    for (;;) {
+        taskLoop();
+        // yield to other tasks
+        vTaskDelay(1);
     }
-    return 0;
 }
 
-void setup(){
+void setup() {
+    Serial.begin(460800);
+    Serial.println("starting up ...");
+
+    // create our own task with big stack
+    xTaskCreatePinnedToCore(
+        mainTask,
+        "mainTask",
+        32768 ,          // stack size in words (~128 KB)
+        nullptr,
+        1,
+        nullptr,
+#if CONFIG_FREERTOS_UNICORE
+        0
+#else
+        APP_CPU_NUM
+#endif
+    );
+}
+
+void loop() {
+    vTaskDelay(1000 / portTICK_PERIOD_MS);
+}
+
+void taskSetup(){
     randomSeed(analogRead(0));
 
     Serial.begin(460800);
     // while(!Serial){
     //   ;
     // }
-    Serial.println("starting up...");
+    Serial.println("starting up ...");
 
     // setup initial start state
     SetupInitialStartState(&state);
@@ -56,7 +82,7 @@ void setup(){
     Serial.println("start up complete");
 }
 
-void loop(){
+void taskLoop(){
     lightsPaused = UpdatePauseState(lightsPaused);
 
     if (!lightsPaused){
@@ -113,6 +139,7 @@ bool UpdatePauseState(bool currentPauseState){
 }
 
 void SetupInitialStartState(State *state){
+    Serial.println("Setting up initial state...");
     state->config = LoadConfig();
     PrintConfig(state->config);
     
@@ -125,9 +152,20 @@ void SetupInitialStartState(State *state){
     return;
 }
 
+int DetermineLevelFromInput(int levelInput){
+    if (levelInput < INPUT_MID - LEVEL_THRESHOLD){
+        return 0;
+    }else if (levelInput > INPUT_MID + LEVEL_THRESHOLD){
+        Serial.println("Level 2 Selected");
+        return 2;
+    }else{
+        return 1;
+    }
+}
+
 void ApplyInputToState(State *state, InputValues input){
     unsigned long currentTime = millis();
-    if (ENABLE_DEMO_MODE && currentTime - input.lastUpdate > TIME_TIL_DEMO){
+    if (ENABLE_DEMO_MODE && (currentTime - input.lastUpdate) > TIME_TIL_DEMO){
         state->inputState.hazards = false;
         ApplyDemoInput(state);
         input = state->demoState.inputValues;
@@ -153,26 +191,17 @@ void ApplyInputToState(State *state, InputValues input){
         }
 
         // PrintInput(input);
-
-        state->inputValues.steer = input.steer;
-        state->inputValues.esc = input.esc;
-        state->inputValues.level = input.level;
-        state->inputValues.enabled = input.enabled;
-
-        state->inputState.hazards = false;
         state->inputValues.lastUpdate = input.lastUpdate;
+        state->inputState.hazards = false;
     }
+
+    state->inputValues.steer = input.steer;
+    state->inputValues.esc = input.esc;
+    state->inputValues.level = input.level;
+    state->inputValues.enabled = input.enabled;
 
     state->inputState.enabled = input.enabled > INPUT_MID + LEVEL_THRESHOLD;
-
-    if (input.level < INPUT_MID - LEVEL_THRESHOLD){
-        state->inputState.level = 0;
-    }else if (input.level > INPUT_MID + LEVEL_THRESHOLD){
-        state->inputState.level = 2;
-    }else{
-        state->inputState.level = 1;
-    }
-
+    state->inputState.level = DetermineLevelFromInput(input.level);
     state->inputState.leftTurn = input.steer < INPUT_MID - TURN_THRESHOLD;
     state->inputState.rightTurn = input.steer > INPUT_MID + TURN_THRESHOLD;
     state->inputState.reverse = checkReverse(input.esc);
@@ -183,18 +212,19 @@ void ApplyInputToState(State *state, InputValues input){
 }
 
 Config LoadConfig(){
+    Serial.println("Loading config from file...");
     if (!SPIFFS.begin(true)) {
         Serial.println("an error has occurred while mounting SPIFFS");
-        return GetBaseConfig();;
+        return GetBaseConfig();
     }
 
     File file;
     if (SPIFFS.exists(FORCE_FILE_PATH) && ENABLE_FORCE_CONFIG){
-        Serial.println("FORCED CONFIG DETECTED");
+        Serial.println("Config file forced");
         file = SPIFFS.open(FORCE_FILE_PATH, "r");
         if (!file) {
             Serial.println("Failed to open config file");
-            return GetBaseConfig();;
+            return GetBaseConfig();
         }
     }else{
         if (!SPIFFS.exists(CONFIG_FILE_PATH)) {
@@ -202,13 +232,14 @@ Config LoadConfig(){
             file = SPIFFS.open(DEFAULT_CONFIG_FILE_PATH, "r");
             if (!file) {
                 Serial.println("Failed to open default config file");
-                return GetBaseConfig();;
+                return GetBaseConfig();
             }
         }else{
+            Serial.println("Config file found");
             file = SPIFFS.open(CONFIG_FILE_PATH, "r");
             if (!file) {
                 Serial.println("Failed to open config file");
-                return GetBaseConfig();;
+                return GetBaseConfig();
             }
         }
     }
@@ -224,26 +255,6 @@ Config LoadConfig(){
 
     return ParseConfig(doc);
 }
-
-// void SaveConfig(Config *cfg) {
-//   Serial.println("Saving config to file");
-//   String jsonString;
-//   JsonDocument doc = ConfigToJson(cfg);
-//   serializeJson(doc, jsonString);
-
-//   // Open the file for writing
-//   File file = SPIFFS.open(CONFIG_FILE_PATH, "w");
-//   if (!file) {
-//     Serial.println("Failed to open file for writing");
-//     return;
-//   }
-
-//   // Write the JSON string to the file
-//   file.print(jsonString);
-//   file.close();
-
-//   Serial.println("Config saved to file");
-// }
 
 void SetInitialInput(State *state){
     state->inputValues.steer = INPUT_MID;
@@ -280,67 +291,72 @@ void PrintState(State *state){
 }
 
 void ApplyDemoInput(State *state){
-    // Serial.print("Demo Step: ");
-    // Serial.println(state->demoState.step);
-
     switch (state->demoState.step){
         case 0:
-            // Serial.println("Demo Mode");
             state->demoState.inputValues.enabled = 1000;
             state->demoState.inputValues.level = 0;
-            state->demoState.inputValues.steer = 0;
-            state->demoState.inputValues.esc = 0;
+            state->demoState.inputValues.steer = INPUT_MID;
+            state->demoState.inputValues.esc = INPUT_MID;
             state->demoState.step++;
             break;
 
         case 1:
+            Serial.print("level: ");
+            Serial.println(state->demoState.inputValues.level);
         case 6:
         case 11:
-            state->demoState.inputValues.steer++;
-            if (state->demoState.inputValues.steer > INPUT_HIGH){
+            state->demoState.inputValues.steer+=5;
+            if (state->demoState.inputValues.steer >= INPUT_HIGH){
                 state->demoState.inputValues.steer = INPUT_HIGH;
                 state->demoState.step++;
             }
             break;
-
         case 2:
         case 7:
         case 12:
-            state->demoState.inputValues.steer--;
-            if (state->demoState.inputValues.steer < INPUT_LOW){
+            state->demoState.inputValues.steer-=5;
+            if (state->demoState.inputValues.steer <= INPUT_LOW){
                 state->demoState.inputValues.steer = INPUT_LOW;
                 state->demoState.step++;
             }
             break;
-
         case 3:
         case 8:
         case 13:
-            state->demoState.inputValues.esc++;
-            if (state->demoState.inputValues.esc > INPUT_HIGH){
+            state->demoState.inputValues.esc+=5;
+            if (state->demoState.inputValues.esc >= INPUT_HIGH){
                 state->demoState.inputValues.esc = INPUT_HIGH;
                 state->demoState.step++;
             }
             break;
-
         case 4:
         case 9:
         case 14:
-            state->demoState.inputValues.esc--;
-            if (state->demoState.inputValues.esc < INPUT_LOW){
+            state->demoState.inputValues.esc-=5;
+            if (state->demoState.inputValues.esc <= INPUT_LOW){
                 state->demoState.inputValues.esc = INPUT_LOW;
                 state->demoState.step++;
             }
             break;
-
         case 5:
         case 10:
         case 15:
-            state->demoState.inputValues.level += INPUT_MID;
-            state->demoState.step++;
-            if (state->demoState.inputValues.level > INPUT_HIGH){
-                state->demoState.inputValues.level = INPUT_LOW;
-                state->demoState.step = 0;
+            state->demoState.inputValues.esc += 5;
+            if (state->demoState.inputValues.esc >= INPUT_MID){
+                state->demoState.inputValues.esc = INPUT_MID;
+                state->demoState.inputValues.steer = INPUT_MID;
+
+                if(state->demoState.step == 15){
+                    state->demoState.step = 0;
+                    if(DetermineLevelFromInput(state->demoState.inputValues.level) >= 2){ //reset levels
+                        state->demoState.inputValues.level = 0;
+                        Serial.println("Demo complete");
+                    }else{
+                        state->demoState.inputValues.level += INPUT_MID;
+                        Serial.println("Level Complete");
+                    }
+                }
+                state->demoState.step++;
             }
             break;
     }

@@ -4,7 +4,7 @@ bool checkReverseLightRoleApplys(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(channelCfg.roles.reverse && levelCfg.roles.reverse && state->inputState.reverse){
+    if(channelCfg.reverseConfig.enabled && levelCfg.roles.reverse && state->inputState.reverse){
         return true;
     }
     return false;
@@ -33,19 +33,17 @@ void showRGBReverseLight(State* state, int channel){
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
     if(!state->inputState.enabled){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.reverseConfig.firstLed, channelCfg.reverseConfig.numLeds);
         return;
     }
 
     if(!checkReverseLightRoleApplys(state, channel)){
-        clearStrip(channel); //turn off if doesn't match
+        clearSection(channel, channelCfg.reverseConfig.firstLed, channelCfg.reverseConfig.numLeds);
         return;
     }
 
     CRGB color = reorderColor(CRGB::White, channelCfg.colorOrder); // Make color configurable
-    for(int i=0;i<channelCfg.stripLedCount;i++){
-        setLedColor(channel, i, color);
-    }
+    setLedsColor(channel, channelCfg.reverseConfig.firstLed, channelCfg.reverseConfig.numLeds, color);
     return;
 }
 

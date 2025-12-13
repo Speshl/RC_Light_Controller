@@ -4,7 +4,7 @@ bool checkEmergencyRoleApplys(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    if(channelCfg.roles.emergency && levelCfg.roles.emergency){
+    if(channelCfg.emergencyConfig.enabled && levelCfg.roles.emergency){
         return true;
     }
     return false;
@@ -14,32 +14,32 @@ void showEmergencyLightSolid(State* state, int channel){
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    CRGB color = reorderColor(channelCfg.underglowConfig.primaryColor, channelCfg.colorOrder);
+    CRGB color = reorderColor(channelCfg.emergencyConfig.primaryColor, channelCfg.colorOrder);
     if(state->animationState.emergency.solidAlternateColor){
-        color = reorderColor(channelCfg.underglowConfig.secondaryColor, channelCfg.colorOrder);
+        color = reorderColor(channelCfg.emergencyConfig.secondaryColor, channelCfg.colorOrder);
     }
 
-    for(int i=0;i<NUM_STRIP_LEDS;i++){
-        setLedColor(channel, i, color);
-    }
+    setLedsColor(channel, channelCfg.emergencyConfig.firstLed, channelCfg.emergencyConfig.numLeds, color);
 }
 
 void showEmergencyLightWrap(State* state, int channel){ //Split
     OutputChannelConfig channelCfg = state->config.outputConfig.channelConfigs[channel];
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
-    CRGB primaryColor = reorderColor(channelCfg.underglowConfig.primaryColor, channelCfg.colorOrder);
-    CRGB secondaryColor = reorderColor(channelCfg.underglowConfig.secondaryColor, channelCfg.colorOrder);
+    CRGB primaryColor = reorderColor(channelCfg.emergencyConfig.primaryColor, channelCfg.colorOrder);
+    CRGB secondaryColor = reorderColor(channelCfg.emergencyConfig.secondaryColor, channelCfg.colorOrder);
 
-    for(int i=0;i<channelCfg.stripLedCount;i++){
+   int stopPos = channelCfg.emergencyConfig.firstLed + channelCfg.emergencyConfig.numLeds;
+
+    for(int i=channelCfg.emergencyConfig.firstLed;i<stopPos;i++){
         if((state->animationState.emergency.strobePos == 0 || state->animationState.emergency.strobePos == 2)){
-            if(i < channelCfg.stripLedCount/2){
+            if(i < stopPos/2){
                 setLedColor(channel, i, secondaryColor);
             }else{
                 setLedColor(channel, i, primaryColor);
             }
         }else if((state->animationState.emergency.strobePos == 3 || state->animationState.emergency.strobePos == 5)){
-            if(i >= channelCfg.stripLedCount/2){
+            if(i >= stopPos/2){
                 setLedColor(channel, i, secondaryColor);
             }else{
                 setLedColor(channel, i, primaryColor);
@@ -55,12 +55,12 @@ void showRGBEmergencyLight(State* state, int channel){
     LevelConfig levelCfg = state->config.levelConfigs[state->inputState.level];
 
     if(!state->inputState.enabled){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.emergencyConfig.firstLed, channelCfg.emergencyConfig.numLeds);
         return;
     }
 
     if(!checkEmergencyRoleApplys(state, channel)){
-        clearStrip(channel);
+        clearSection(channel, channelCfg.emergencyConfig.firstLed, channelCfg.emergencyConfig.numLeds);
         return;
     }
 

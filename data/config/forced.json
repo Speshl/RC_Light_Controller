@@ -1,6 +1,6 @@
 {
     "input_config": {
-        "signal_type": "CRSF",
+        "signal_type": "SBUS",
         "steer_channel": 1,
         "invert_steer": "off",
         "esc_channel": 2,
@@ -11,50 +11,50 @@
     "level_configs": [
         {
             "level_num": 1,
-            "level_leftTurn": "on",
-            "level_rightTurn": "on",
+            "level_leftTurn": "off",
+            "level_rightTurn": "off",
             "level_brake": "on",
             "level_tail": "off",
-            "level_head": "on",
+            "level_head": "off",
             "level_reverse": "on",
-            "level_hazard": "on",
+            "level_hazard": "off",
             "level_running": "off",
             "level_aux1": "off",
             "level_aux2": "off",
-            "level_underglow": "on",
+            "level_underglow": "off",
             "level_throttle_light": "off",
             "level_exhaust": "on",
             "level_emergency": "off"
         },
         {
             "level_num": 2,
-            "level_leftTurn": "on",
-            "level_rightTurn": "on",
+            "level_leftTurn": "off",
+            "level_rightTurn": "off",
             "level_brake": "on",
             "level_tail": "on",
-            "level_head": "off",
+            "level_head": "on",
             "level_reverse": "on",
-            "level_hazard": "on",
+            "level_hazard": "off",
             "level_running": "on",
             "level_aux1": "off",
-            "level_aux2": "on",
-            "level_underglow": "on",
+            "level_aux2": "off",
+            "level_underglow": "off",
             "level_throttle_light": "off",
             "level_exhaust": "on",
             "level_emergency": "off"
         },
         {
             "level_num": 3,
-            "level_leftTurn": "on",
-            "level_rightTurn": "on",
+            "level_leftTurn": "off",
+            "level_rightTurn": "off",
             "level_brake": "on",
             "level_tail": "on",
-            "level_head": "off",
+            "level_head": "on",
             "level_reverse": "on",
-            "level_hazard": "on",
+            "level_hazard": "off",
             "level_running": "on",
-            "level_aux1": "on",
-            "level_aux2": "on",
+            "level_aux1": "off",
+            "level_aux2": "off",
             "level_underglow": "on",
             "level_throttle_light": "on",
             "level_exhaust": "on",
@@ -63,506 +63,1924 @@
     ],
     "out_configs": [
         {
-            "out_num": 1,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 10,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "on",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
-            },
-            "out_turn": {
-                "turn_type": "blink",
-                "turn_palette": "standard",
+            "idx": 1,
+            "type": "rgb",
+            "order": "RGB",
+            "num_leds": 2,
+            "description": "Driver Tail lights",
+            "left_turn": {
+                "enabled": true,
+                "type": "blink",
                 "primary_color": "#FFFFFF",
-                "secondary_color": "#000000"
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "breathe",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF000A",
-                "secondary_color": "#FF000A"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": true,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 2
+            },
+            "tail": {
+                "enabled": true,
+                "type": "solid",
+                "primary_color": "#100000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 2
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 18
+            },
+            "reverse": {
+                "enabled": true,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": true,
+                "type": "breathe",
+                "palette": "rainbow",
+                "primary_color": "#FF000F",
+                "secondary_color": "#00FFFF",
+                "first_led": 0,
+                "num_leds": 2
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 2,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 2,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 2,
+            "type": "rgb",
+            "order": "RGB",
+            "description": "Driver Exhaust",
+            "num_leds": 2,
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#00FF00",
-                "secondary_color": "#00FFFF"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF8000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": true,
+                "type": "flame",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "rainbow",
+                "primary_color": "#00FFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 3,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 3,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 3,
+            "type": "rgb",
+            "order": "GRB",
+            "num_leds": 5,
+            "description": "Driver Rear Underglow",
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#0000FF",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF8000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": true,
+                "type": "breathe",
+                "palette": "rainbow",
+                "primary_color": "#FF000F",
+                "secondary_color": "#00FFFF",
+                "first_led": 0,
+                "num_leds": 5
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 4,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 4,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 4,
+            "type": "rgb",
+            "order": "GRB",
+            "num_leds": 18,
+            "description": "unused",
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF1E00",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF8000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": true,
+                "type": "solid",
+                "palette": "rainbow",
+                "primary_color": "#00FFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 5,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 5,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 5,
+            "type": "rgb",
+            "order": "GRB",
+            "num_leds": 16,
+            "description": "Front Underglow",
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF1E00",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF8000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": true,
+                "type": "breathe",
+                "palette": "rainbow",
+                "primary_color": "#FF000F",
+                "secondary_color": "#00FFFF",
+                "first_led": 0,
+                "num_leds": 16
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 6,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 6,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 6,
+            "type": "single",
+            "order": "GRB",
+            "num_leds": 6,
+            "description": "Driver Fog Lights",
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF1E00",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF8000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": true,
+                "type": "solid",
+                "palette": "rainbow",
+                "primary_color": "#00FFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 6
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 7,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 7,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 7,
+            "type": "rgb",
+            "order": "GRB",
+            "num_leds": 18,
+            "description": "Driver Underglow",
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF1E00",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF8000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": true,
+                "type": "breathe",
+                "palette": "rainbow",
+                "primary_color": "#FF000F",
+                "secondary_color": "#00FFFF",
+                "first_led": 0,
+                "num_leds": 18
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 8,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 8,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 8,
+            "type": "rgb",
+            "order": "RGB",
+            "num_leds": 3,
+            "description": "Driver Headlights",
+            "left_turn": {
+                "enabled": true,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF1E00",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": true,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 1,
+                "num_leds": 2
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": true,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 1,
+                "num_leds": 2
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": true,
+                "type": "breathe",
+                "palette": "rainbow",
+                "primary_color": "#FF000F",
+                "secondary_color": "#00FFFF",
+                "first_led": 0,
+                "num_leds": 3
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 9,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 9,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 9,
+            "type": "rgb",
+            "order": "RGB",
+            "num_leds": 3,
+            "description": "Passenger Headlights",
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF1E00",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": true,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 2,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF8000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": true,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 2
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": true,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 2
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": true,
+                "type": "breathe",
+                "palette": "rainbow",
+                "primary_color": "#FF000F",
+                "secondary_color": "#00FFFF",
+                "first_led": 0,
+                "num_leds": 3
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 10,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 10,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 10,
+            "type": "rgb",
+            "order": "GRB",
+            "num_leds": 18,
+            "description": "Passenger Underglow",
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF1E00",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF8000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": true,
+                "type": "breathe",
+                "palette": "rainbow",
+                "primary_color": "#FF000F",
+                "secondary_color": "#00FFFF",
+                "first_led": 0,
+                "num_leds": 18
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 11,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 11,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 11,
+            "type": "single",
+            "order": "GRB",
+            "num_leds": 1,
+            "description": "Passenger Fog Light",
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF1E00",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF8000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": true,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "rainbow",
+                "primary_color": "#00FFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 11
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 12,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 12,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 12,
+            "type": "rgb",
+            "order": "GRB",
+            "num_leds": 12,
+            "description": "unused",
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF1E00",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF8000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": true,
+                "type": "solid",
+                "palette": "rainbow",
+                "primary_color": "#00FFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 12
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 13,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 13,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 13,
+            "type": "rgb",
+            "order": "GRB",
+            "num_leds": 13,
+            "description": "unused",
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF1E00",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF8000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": true,
+                "type": "solid",
+                "palette": "rainbow",
+                "primary_color": "#00FFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 13
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 14,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 14,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 14,
+            "type": "rgb",
+            "order": "GRB",
+            "num_leds": 5,
+            "description": "Passenger Rear Underglow",
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF1E00",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF8000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": true,
+                "type": "breathe",
+                "palette": "rainbow",
+                "primary_color": "#FF000F",
+                "secondary_color": "#00FFFF",
+                "first_led": 0,
+                "num_leds": 5
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 15,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 15,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 15,
+            "type": "rgb",
+            "order": "RGB",
+            "num_leds": 18,
+            "description": "Passenger Exhaust",
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF1E00",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "tail": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FF8000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "reverse": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": true,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "rainbow",
+                "primary_color": "#00FFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         },
         {
-            "out_num": 16,
-            "out_type": "rgb",
-            "out_order": "GRB",
-            "out_num_leds": 16,
-            "out_roles": {
-                "leftTurn": "off",
-                "rightTurn": "off",
-                "brake": "off",
-                "tail": "off",
-                "head": "off",
-                "reverse": "off",
-                "hazard": "off",
-                "running": "off",
-                "aux1": "off",
-                "aux2": "off",
-                "emergency": "off",
-                "throttle_brake": "off",
-                "underglow": "on",
-                "exhaust": "off"
+            "idx": 16,
+            "type": "rgb",
+            "order": "RGB",
+            "num_leds": 2,
+            "description": "Passenger Tail Lights",
+            "left_turn": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_exhaust": null,
-            "out_throttle_brake": null,
-            "out_underglow": {
-                "ug_type": "solid",
-                "ug_palette": "rainbow",
-                "primary_color": "#FF1E00",
-                "secondary_color": "#000000"
+            "right_turn": {
+                "enabled": true,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
             },
-            "out_emergency": null
+            "brake": {
+                "enabled": true,
+                "type": "solid",
+                "primary_color": "#FF0000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 2
+            },
+            "tail": {
+                "enabled": true,
+                "type": "solid",
+                "primary_color": "#100000",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 2
+            },
+            "head": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "reverse": {
+                "enabled": true,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "hazard": {
+                "enabled": false,
+                "type": "blink",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "running": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux1": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "aux2": {
+                "enabled": false,
+                "type": "solid",
+                "primary_color": "#FFFFFF",
+                "secondary_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "exhaust": {
+                "enabled": false,
+                "type": "solid",
+                "palette": "default",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "throttle_brake": {
+                "enabled": false,
+                "type": "mid",
+                "throttle_color": "#FF0000",
+                "brake_color": "#000000",
+                "first_led": 0,
+                "num_leds": 1
+            },
+            "underglow": {
+                "enabled": true,
+                "type": "breathe",
+                "palette": "rainbow",
+                "primary_color": "#FF000F",
+                "secondary_color": "#00FFFF",
+                "first_led": 0,
+                "num_leds": 2
+            },
+            "emergency": {
+                "enabled": false,
+                "type": "wrap",
+                "primary_color": "#FF0000",
+                "secondary_color": "#00FF00",
+                "strobe_pos": 0,
+                "first_led": 0,
+                "num_leds": 1
+            }
         }
     ]
 }
